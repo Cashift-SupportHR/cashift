@@ -1026,6 +1026,15 @@ class MessageLookup extends MessageLookupByLibrary {
       "الإعدادات العامة",
     ),
     "generalizations": MessageLookupByLibrary.simpleMessage("التعاميم"),
+    "geofence_disclosure_message": MessageLookupByLibrary.simpleMessage(
+      "يتم فحص موقعك أثناء فترة العمل فقط، من بصمة الحضور حتى بصمة الانصراف، للتحقق من وجودك داخل حدود موقع المشروع. لا يتم إرسال مسار تحركاتك، ويُرسل بلاغ واحد فقط عند الخروج من حدود الموقع.",
+    ),
+    "geofence_notification_text": MessageLookupByLibrary.simpleMessage(
+      "يتم فحص موقعك أثناء الوردية فقط",
+    ),
+    "geofence_notification_title": MessageLookupByLibrary.simpleMessage(
+      "مراقبة موقع العمل",
+    ),
     "get_me_on_your_way": MessageLookupByLibrary.simpleMessage(
       "وصلنى على طريقك",
     ),

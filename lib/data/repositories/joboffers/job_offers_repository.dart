@@ -53,7 +53,7 @@ class JobOffersRepository {
     final response = await api.applyJob(id);
     return response.message!;
   }
-  Future<ApiResponse<String>> startShift(StartShiftParams shiftParams) async {
+  Future<ApiResponse<dynamic>> startShift(StartShiftParams shiftParams) async {
     final response   = await api.startShift(shiftParams);
     return response;
   }

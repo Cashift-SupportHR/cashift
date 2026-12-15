@@ -9,14 +9,16 @@ import '../../../../../data/datasources/remote/unauthorized_exception.dart';
   import '../../../../../data/repositories/profile/profile_repository.dart';
 import '../../../../../data/repositories/resume/resume_repository.dart';
 import '../../../../../data/repositories/user/user_repository.dart';
+import '../../../locationservice/geofence_monitor.dart';
 
 @Injectable()
 class ProfileCubit extends BaseCubit {
   final UserRepository _userRepository;
   final ProfileRepository _profileRepository;
   final ResumeRepository _resumeRepository;
+  final GeofenceMonitor _geofenceMonitor;
 
-  ProfileCubit(UserRepository userRepository, this._profileRepository ,this._resumeRepository)
+  ProfileCubit(UserRepository userRepository, this._profileRepository ,this._resumeRepository, this._geofenceMonitor)
       : _userRepository = userRepository,
         super();
 
@@ -63,6 +65,7 @@ Future<void> fetchResumeData() async {
     executeListener(() => _profileRepository.checkLogout(), onSuccess: (data){
       FirebaseMessaging.instance.deleteToken();
       _userRepository.clearUser();
+      _geofenceMonitor.stop();
       emit(UpdateHomeState(''));
     });
   }
@@ -71,6 +74,7 @@ Future<void> fetchResumeData() async {
     try {
       emit(LoadingStateListener());
       _userRepository.clearUser();
+      _geofenceMonitor.stop();
       FirebaseMessaging.instance.deleteToken();
       emit(UpdateHomeState(''));
     } catch (e) {
@@ -87,6 +91,7 @@ Future<void> fetchResumeData() async {
   Future<void> deleteAccount() async {
     executeBuilder(() => _profileRepository.deleteAccount(), onSuccess: (data){
      _userRepository.clearUser();
+      _geofenceMonitor.stop();
      emit(UpdateHomeState(''));
     });
   }

@@ -4643,4 +4643,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get pending_delivery_requests => 'Pending Delivery Requests';
+
+  @override
+  String get geofence_disclosure_message =>
+      'Your location is checked only during work, from check-in until check-out, to verify that you are within the project site boundary. Your movement path is not sent; only a single report is sent when you leave the site boundary.';
+
+  @override
+  String get geofence_notification_title => 'Work site monitoring';
+
+  @override
+  String get geofence_notification_text =>
+      'Your location is checked during the shift only';
 }

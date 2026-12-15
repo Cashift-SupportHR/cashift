@@ -152,6 +152,11 @@ import '../../presentationUser/favoriteprojects/bloc/favorite_projects_cubit.dar
     as _i415;
 import '../../presentationUser/files_preview/bloc/files_preview_cubit.dart'
     as _i810;
+import '../../presentationUser/geofence/data/data_sources/geofence_provider.dart'
+    as _i108;
+import '../../presentationUser/geofence/data/repositories/geofence_repository.dart'
+    as _i767;
+import '../../presentationUser/locationservice/geofence_monitor.dart' as _i72;
 import '../../presentationUser/joboffers/bloc/job_offers_cubit.dart' as _i55;
 import '../../presentationUser/loan_requests/add_new_loan_request/bloc/add_loan_request_bloc.dart'
     as _i196;
@@ -735,6 +740,9 @@ Future<_i174.GetIt> $initGetIt(
   gh.factory<_i1021.EmployeesCertificatesAPI>(
     () => _i1021.EmployeesCertificatesAPI(gh<_i1029.UserEndpoint>()),
   );
+  gh.factory<_i108.GeofenceAPI>(
+    () => _i108.GeofenceAPI(gh<_i1029.UserEndpoint>()),
+  );
   gh.factory<_i809.PledgesAndGeneralizationAPI>(
     () => _i809.PledgesAndGeneralizationAPI(gh<_i1029.UserEndpoint>()),
   );
@@ -871,6 +879,12 @@ Future<_i174.GetIt> $initGetIt(
   gh.factory<_i734.WorkHazardsRepository>(
     () => _i734.WorkHazardsRepository(gh<_i42.WorkHazardsAPI>()),
   );
+  gh.factory<_i767.GeofenceRepository>(
+    () => _i767.GeofenceRepository(
+      gh<_i108.GeofenceAPI>(),
+      gh<_i460.SharedPreferences>(),
+    ),
+  );
   gh.factory<_i415.GasStationsRepository>(
     () => _i415.GasStationsRepository(gh<_i432.GasStationsAPI>()),
   );
@@ -954,6 +968,9 @@ Future<_i174.GetIt> $initGetIt(
   );
   gh.factory<_i497.JobRequirementsRepository>(
     () => _i497.JobRequirementsRepository(gh<_i129.JobRequirementsAPI>()),
+  );
+  gh.lazySingleton<_i72.GeofenceMonitor>(
+    () => _i72.GeofenceMonitor(gh<_i767.GeofenceRepository>()),
   );
   gh.factory<_i560.ReviewOpportunitiesCubit>(
     () => _i560.ReviewOpportunitiesCubit(
@@ -1382,6 +1399,14 @@ Future<_i174.GetIt> $initGetIt(
       gh<_i563.ResumeRepository>(),
     ),
   );
+  gh.factory<_i872.ProfileCubit>(
+    () => _i872.ProfileCubit(
+      gh<_i1028.UserRepository>(),
+      gh<_i922.ProfileRepository>(),
+      gh<_i563.ResumeRepository>(),
+      gh<_i72.GeofenceMonitor>(),
+    ),
+  );
   gh.factory<_i116.ResumeBloc>(
     () => _i116.ResumeBloc(
       gh<_i563.ResumeRepository>(),
@@ -1503,10 +1528,27 @@ Future<_i174.GetIt> $initGetIt(
       gh<_i339.AttendanceRepository>(),
     ),
   );
+  gh.factory<_i124.CashiftAttendanceCubit>(
+    () => _i124.CashiftAttendanceCubit(
+      gh<_i922.ProfileRepository>(),
+      gh<_i883.JobOffersRepository>(),
+      gh<_i339.AttendanceRepository>(),
+      gh<_i72.GeofenceMonitor>(),
+    ),
+  );
   gh.factory<_i68.WithdrawCubit>(
     () => _i68.WithdrawCubit(
       gh<_i536.WalletRepository>(),
       gh<_i565.BankRepository>(),
+    ),
+  );
+  gh.factory<_i645.HomeBloc>(
+    () => _i645.HomeBloc(
+      gh<_i13.HomeRepository>(),
+      gh<_i922.ProfileRepository>(),
+      gh<_i1028.UserRepository>(),
+      gh<_i61.ReceiveVehiclesRepository>(),
+      gh<_i72.GeofenceMonitor>(),
     ),
   );
   gh.factory<_i501.AddTypeViolationCubit>(
@@ -1652,33 +1694,11 @@ Future<_i174.GetIt> $initGetIt(
       gh<_i1033.LocalRepository>(),
     ),
   );
-  gh.factory<_i645.HomeBloc>(
-    () => _i645.HomeBloc(
-      gh<_i13.HomeRepository>(),
-      gh<_i922.ProfileRepository>(),
-      gh<_i1028.UserRepository>(),
-      gh<_i61.ReceiveVehiclesRepository>(),
-    ),
-  );
-  gh.factory<_i872.ProfileCubit>(
-    () => _i872.ProfileCubit(
-      gh<_i1028.UserRepository>(),
-      gh<_i922.ProfileRepository>(),
-      gh<_i563.ResumeRepository>(),
-    ),
-  );
   gh.factory<_i754.CopyRightsBloc>(
     () => _i754.CopyRightsBloc(gh<_i883.TermsRepository>()),
   );
   gh.factory<_i602.UsersManagementCubit>(
     () => _i602.UsersManagementCubit(gh<_i471.UsersManagementRepository>()),
-  );
-  gh.factory<_i124.CashiftAttendanceCubit>(
-    () => _i124.CashiftAttendanceCubit(
-      gh<_i922.ProfileRepository>(),
-      gh<_i883.JobOffersRepository>(),
-      gh<_i339.AttendanceRepository>(),
-    ),
   );
   gh.factory<_i279.OverviewBloc>(
     () => _i279.OverviewBloc(

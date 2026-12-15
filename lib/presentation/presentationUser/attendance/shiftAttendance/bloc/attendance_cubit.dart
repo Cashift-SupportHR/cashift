@@ -26,7 +26,8 @@ class AttendanceCubit extends BaseCubit{
   registerAttendance(AttendanceQuery projectId) async {
     try{
       emit(LoadingStateListener());
-      final message = await attendanceRepository.registerAttendance(projectId);
+      final message =
+          (await attendanceRepository.registerAttendance(projectId)).message;
       print('registerAttendance ${message}');
       emit(SuccessStateListener(data: message));
     }catch(e){

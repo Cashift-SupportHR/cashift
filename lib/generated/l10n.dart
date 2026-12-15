@@ -12604,6 +12604,36 @@ class S {
       args: [],
     );
   }
+
+  /// `Your location is checked only during work, from check-in until check-out, to verify that you are within the project site boundary. Your movement path is not sent; only a single report is sent when you leave the site boundary.`
+  String get geofence_disclosure_message {
+    return Intl.message(
+      'Your location is checked only during work, from check-in until check-out, to verify that you are within the project site boundary. Your movement path is not sent; only a single report is sent when you leave the site boundary.',
+      name: 'geofence_disclosure_message',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Work site monitoring`
+  String get geofence_notification_title {
+    return Intl.message(
+      'Work site monitoring',
+      name: 'geofence_notification_title',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Your location is checked during the shift only`
+  String get geofence_notification_text {
+    return Intl.message(
+      'Your location is checked during the shift only',
+      name: 'geofence_notification_text',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

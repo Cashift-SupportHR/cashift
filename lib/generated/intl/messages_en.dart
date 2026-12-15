@@ -1093,6 +1093,15 @@ class MessageLookup extends MessageLookupByLibrary {
       "general settings",
     ),
     "generalizations": MessageLookupByLibrary.simpleMessage("Generalization"),
+    "geofence_disclosure_message": MessageLookupByLibrary.simpleMessage(
+      "Your location is checked only during work, from check-in until check-out, to verify that you are within the project site boundary. Your movement path is not sent; only a single report is sent when you leave the site boundary.",
+    ),
+    "geofence_notification_text": MessageLookupByLibrary.simpleMessage(
+      "Your location is checked during the shift only",
+    ),
+    "geofence_notification_title": MessageLookupByLibrary.simpleMessage(
+      "Work site monitoring",
+    ),
     "get_me_on_your_way": MessageLookupByLibrary.simpleMessage(
       "Get me on your way",
     ),

@@ -1527,7 +1527,10 @@
   "my_order": "طلباتي",
   "enter_warehouse_code": "إدخال كود المستودع",
   "accept_delivery_request": "قبول طلب التوصيل",
-  "pending_delivery_requests": "طلبات في انتظار التوصيل"
+  "pending_delivery_requests": "طلبات في انتظار التوصيل",
+  "geofence_disclosure_message": "يتم فحص موقعك أثناء فترة العمل فقط، من بصمة الحضور حتى بصمة الانصراف، للتحقق من وجودك داخل حدود موقع المشروع. لا يتم إرسال مسار تحركاتك، ويُرسل بلاغ واحد فقط عند الخروج من حدود الموقع.",
+  "geofence_notification_title": "مراقبة موقع العمل",
+  "geofence_notification_text": "يتم فحص موقعك أثناء الوردية فقط"
 
 
 }

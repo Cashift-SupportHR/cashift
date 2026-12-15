@@ -70,13 +70,15 @@ class _$InitFloorDatabase extends InitFloorDatabase {
 
   AttendanceOfflineQueryDao? _attendanceQueryOfflineDaoInstance;
 
+  GeofenceExitReportDao? _geofenceExitReportDaoInstance;
+
   Future<sqflite.Database> open(
     String path,
     List<Migration> migrations, [
     Callback? callback,
   ]) async {
     final databaseOptions = sqflite.OpenDatabaseOptions(
-      version: 1,
+      version: 2,
       onConfigure: (database) async {
         await database.execute('PRAGMA foreign_keys = ON');
         await callback?.onConfigure?.call(database);
@@ -98,6 +100,9 @@ class _$InitFloorDatabase extends InitFloorDatabase {
         await database.execute(
           'CREATE TABLE IF NOT EXISTS `AttendanceOfflineQuery` (`id` INTEGER PRIMARY KEY AUTOINCREMENT, `presentId` INTEGER, `projectId` TEXT, `latitude` REAL, `longitude` REAL, `checkedDateTime` TEXT, `attendanceType` INTEGER, `isMock` INTEGER, `isSafeDevice` INTEGER)',
         );
+        await database.execute(
+          'CREATE TABLE IF NOT EXISTS `GeofenceExitReport` (`clientEventId` TEXT NOT NULL, `workKind` TEXT, `workSessionId` INTEGER, `occurredAtUtc` TEXT, `latitude` REAL, `longitude` REAL, `accuracyMeters` REAL, `isMockLocation` INTEGER, `boundaryVersion` INTEGER, PRIMARY KEY (`clientEventId`))',
+        );
 
         await callback?.onCreate?.call(database, version);
       },
@@ -108,6 +113,14 @@ class _$InitFloorDatabase extends InitFloorDatabase {
   @override
   AttendanceOfflineQueryDao get attendanceQueryOfflineDao {
     return _attendanceQueryOfflineDaoInstance ??= _$AttendanceOfflineQueryDao(
+      database,
+      changeListener,
+    );
+  }
+
+  @override
+  GeofenceExitReportDao get geofenceExitReportDao {
+    return _geofenceExitReportDaoInstance ??= _$GeofenceExitReportDao(
       database,
       changeListener,
     );
@@ -231,5 +244,91 @@ class _$AttendanceOfflineQueryDao extends AttendanceOfflineQueryDao {
     AttendanceOfflineQuery attendanceQuery,
   ) async {
     await _attendanceOfflineQueryDeletionAdapter.delete(attendanceQuery);
+  }
+}
+
+class _$GeofenceExitReportDao extends GeofenceExitReportDao {
+  _$GeofenceExitReportDao(this.database, this.changeListener)
+    : _queryAdapter = QueryAdapter(database),
+      _geofenceExitReportInsertionAdapter = InsertionAdapter(
+        database,
+        'GeofenceExitReport',
+        (GeofenceExitReport item) => <String, Object?>{
+          'clientEventId': item.clientEventId,
+          'workKind': item.workKind,
+          'workSessionId': item.workSessionId,
+          'occurredAtUtc': item.occurredAtUtc,
+          'latitude': item.latitude,
+          'longitude': item.longitude,
+          'accuracyMeters': item.accuracyMeters,
+          'isMockLocation': item.isMockLocation == null
+              ? null
+              : (item.isMockLocation! ? 1 : 0),
+          'boundaryVersion': item.boundaryVersion,
+        },
+      ),
+      _geofenceExitReportDeletionAdapter = DeletionAdapter(
+        database,
+        'GeofenceExitReport',
+        ['clientEventId'],
+        (GeofenceExitReport item) => <String, Object?>{
+          'clientEventId': item.clientEventId,
+          'workKind': item.workKind,
+          'workSessionId': item.workSessionId,
+          'occurredAtUtc': item.occurredAtUtc,
+          'latitude': item.latitude,
+          'longitude': item.longitude,
+          'accuracyMeters': item.accuracyMeters,
+          'isMockLocation': item.isMockLocation == null
+              ? null
+              : (item.isMockLocation! ? 1 : 0),
+          'boundaryVersion': item.boundaryVersion,
+        },
+      );
+
+  final sqflite.DatabaseExecutor database;
+
+  final StreamController<String> changeListener;
+
+  final QueryAdapter _queryAdapter;
+
+  final InsertionAdapter<GeofenceExitReport>
+  _geofenceExitReportInsertionAdapter;
+
+  final DeletionAdapter<GeofenceExitReport> _geofenceExitReportDeletionAdapter;
+
+  @override
+  Future<List<GeofenceExitReport>> fetchAllGeofenceExitReports() async {
+    return _queryAdapter.queryList(
+      'SELECT * FROM GeofenceExitReport',
+      mapper: (Map<String, Object?> row) => GeofenceExitReport(
+        clientEventId: row['clientEventId'] as String,
+        workKind: row['workKind'] as String?,
+        workSessionId: row['workSessionId'] as int?,
+        occurredAtUtc: row['occurredAtUtc'] as String?,
+        latitude: row['latitude'] as double?,
+        longitude: row['longitude'] as double?,
+        accuracyMeters: row['accuracyMeters'] as double?,
+        isMockLocation: row['isMockLocation'] == null
+            ? null
+            : (row['isMockLocation'] as int) != 0,
+        boundaryVersion: row['boundaryVersion'] as int?,
+      ),
+    );
+  }
+
+  @override
+  Future<void> insertGeofenceExitReport(GeofenceExitReport report) async {
+    await _geofenceExitReportInsertionAdapter.insert(
+      report,
+      OnConflictStrategy.replace,
+    );
+  }
+
+  @override
+  Future<void> deleteGeofenceExitReports(
+    List<GeofenceExitReport> reports,
+  ) async {
+    await _geofenceExitReportDeletionAdapter.deleteList(reports);
   }
 }

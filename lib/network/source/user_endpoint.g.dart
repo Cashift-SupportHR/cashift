@@ -749,13 +749,15 @@ class _UserEndpoint implements UserEndpoint {
   }
 
   @override
-  Future<ApiResponse<String>> registerAttendance(AttendanceQuery params) async {
+  Future<ApiResponse<dynamic>> registerAttendance(
+    AttendanceQuery params,
+  ) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
     final _data = <String, dynamic>{};
     _data.addAll(params.toJson());
-    final _options = _setStreamType<ApiResponse<String>>(
+    final _options = _setStreamType<ApiResponse<dynamic>>(
       Options(method: 'POST', headers: _headers, extra: _extra)
           .compose(
             _dio.options,
@@ -766,11 +768,11 @@ class _UserEndpoint implements UserEndpoint {
           .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
     );
     final _result = await _dio.fetch<Map<String, dynamic>>(_options);
-    late ApiResponse<String> _value;
+    late ApiResponse<dynamic> _value;
     try {
-      _value = ApiResponse<String>.fromJson(
+      _value = ApiResponse<dynamic>.fromJson(
         _result.data!,
-        (json) => json as String,
+        (json) => json as dynamic,
       );
     } on Object catch (e, s) {
       errorLogger?.logError(e, s, _options);
@@ -1981,13 +1983,13 @@ class _UserEndpoint implements UserEndpoint {
   }
 
   @override
-  Future<ApiResponse<String>> startShift(StartShiftParams shiftParams) async {
+  Future<ApiResponse<dynamic>> startShift(StartShiftParams shiftParams) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
     final _data = <String, dynamic>{};
     _data.addAll(shiftParams.toJson());
-    final _options = _setStreamType<ApiResponse<String>>(
+    final _options = _setStreamType<ApiResponse<dynamic>>(
       Options(method: 'POST', headers: _headers, extra: _extra)
           .compose(
             _dio.options,
@@ -1998,11 +2000,11 @@ class _UserEndpoint implements UserEndpoint {
           .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
     );
     final _result = await _dio.fetch<Map<String, dynamic>>(_options);
-    late ApiResponse<String> _value;
+    late ApiResponse<dynamic> _value;
     try {
-      _value = ApiResponse<String>.fromJson(
+      _value = ApiResponse<dynamic>.fromJson(
         _result.data!,
-        (json) => json as String,
+        (json) => json as dynamic,
       );
     } on Object catch (e, s) {
       errorLogger?.logError(e, s, _options);
@@ -2034,6 +2036,68 @@ class _UserEndpoint implements UserEndpoint {
       _value = ApiResponse<String>.fromJson(
         _result.data!,
         (json) => json as String,
+      );
+    } on Object catch (e, s) {
+      errorLogger?.logError(e, s, _options);
+      rethrow;
+    }
+    return _value;
+  }
+
+  @override
+  Future<ApiResponse<WorkBoundaryDto>> fetchMyWorkBoundary() async {
+    final _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    final _headers = <String, dynamic>{};
+    const Map<String, dynamic>? _data = null;
+    final _options = _setStreamType<ApiResponse<WorkBoundaryDto>>(
+      Options(method: 'GET', headers: _headers, extra: _extra)
+          .compose(
+            _dio.options,
+            '/v1/Geofence/MyWorkBoundary',
+            queryParameters: queryParameters,
+            data: _data,
+          )
+          .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
+    );
+    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
+    late ApiResponse<WorkBoundaryDto> _value;
+    try {
+      _value = ApiResponse<WorkBoundaryDto>.fromJson(
+        _result.data!,
+        (json) => WorkBoundaryDto.fromJson(json as Map<String, dynamic>),
+      );
+    } on Object catch (e, s) {
+      errorLogger?.logError(e, s, _options);
+      rethrow;
+    }
+    return _value;
+  }
+
+  @override
+  Future<ApiResponse<ReportExitsResultDto>> reportGeofenceExits(
+    List<GeofenceExitReport> reports,
+  ) async {
+    final _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    final _headers = <String, dynamic>{};
+    final _data = reports.map((e) => e.toJson()).toList();
+    final _options = _setStreamType<ApiResponse<ReportExitsResultDto>>(
+      Options(method: 'POST', headers: _headers, extra: _extra)
+          .compose(
+            _dio.options,
+            '/v1/Geofence/ReportExits',
+            queryParameters: queryParameters,
+            data: _data,
+          )
+          .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
+    );
+    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
+    late ApiResponse<ReportExitsResultDto> _value;
+    try {
+      _value = ApiResponse<ReportExitsResultDto>.fromJson(
+        _result.data!,
+        (json) => ReportExitsResultDto.fromJson(json as Map<String, dynamic>),
       );
     } on Object catch (e, s) {
       errorLogger?.logError(e, s, _options);

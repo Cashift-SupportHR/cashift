@@ -97,7 +97,7 @@ class MyApp extends StatelessWidget {
     ));
     return BlocProvider(
       create: (c) {
-        return ProfileCubit(getIt.get(), getIt.get(), getIt.get());
+        return ProfileCubit(getIt.get(), getIt.get(), getIt.get(), getIt.get());
       },
       child: Sizer(
         builder: (BuildContext context, Orientation orientation,

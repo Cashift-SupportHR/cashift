@@ -9011,6 +9011,24 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'طلبات في انتظار التوصيل'**
   String get pending_delivery_requests;
+
+  /// No description provided for @geofence_disclosure_message.
+  ///
+  /// In ar, this message translates to:
+  /// **'يتم فحص موقعك أثناء فترة العمل فقط، من بصمة الحضور حتى بصمة الانصراف، للتحقق من وجودك داخل حدود موقع المشروع. لا يتم إرسال مسار تحركاتك، ويُرسل بلاغ واحد فقط عند الخروج من حدود الموقع.'**
+  String get geofence_disclosure_message;
+
+  /// No description provided for @geofence_notification_title.
+  ///
+  /// In ar, this message translates to:
+  /// **'مراقبة موقع العمل'**
+  String get geofence_notification_title;
+
+  /// No description provided for @geofence_notification_text.
+  ///
+  /// In ar, this message translates to:
+  /// **'يتم فحص موقعك أثناء الوردية فقط'**
+  String get geofence_notification_text;
 }
 
 class _AppLocalizationsDelegate

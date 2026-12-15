@@ -4577,4 +4577,14 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get pending_delivery_requests => 'طلبات في انتظار التوصيل';
+
+  @override
+  String get geofence_disclosure_message =>
+      'يتم فحص موقعك أثناء فترة العمل فقط، من بصمة الحضور حتى بصمة الانصراف، للتحقق من وجودك داخل حدود موقع المشروع. لا يتم إرسال مسار تحركاتك، ويُرسل بلاغ واحد فقط عند الخروج من حدود الموقع.';
+
+  @override
+  String get geofence_notification_title => 'مراقبة موقع العمل';
+
+  @override
+  String get geofence_notification_text => 'يتم فحص موقعك أثناء الوردية فقط';
 }

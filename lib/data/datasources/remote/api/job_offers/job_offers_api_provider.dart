@@ -45,7 +45,7 @@ class JobOffersAPI {
     return api.fetchAppliedOpportunities(statusId);
   }
 
-  Future<ApiResponse<String>> startShift( StartShiftParams shiftParams){
+  Future<ApiResponse<dynamic>> startShift( StartShiftParams shiftParams){
     return api.startShift(shiftParams);
   }
 

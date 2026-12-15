@@ -1,7 +1,10 @@
+import 'dart:async';
+
 import 'package:geolocator_platform_interface/src/models/position.dart';
 import 'package:shiftapp/domain/entities/attendance/index.dart';
 
 import 'package:location/location.dart';
+import 'package:permission_handler/permission_handler.dart' show Permission, PermissionActions;
 import 'package:shiftapp/data/models/shift/start_shift_params.dart';
 import 'package:shiftapp/domain/entities/attendancerecoginatin/register_attendance_request_cashift.dart';
 import 'package:shiftapp/domain/entities/attendancerecoginatin/register_attendance_request_shift.dart';
@@ -53,6 +56,7 @@ class CashiftAttendancePage
   }
 
   LocationData? position;
+  StreamSubscription<Position>? locationSubscription;
 
   @override
   Widget buildWidget(BuildContext context, Initialized<String?> state) {
@@ -164,8 +168,12 @@ class CashiftAttendancePage
       //onLocationConfirmed(attendanceParams,);
       final args = getArguments<RegisterAttendanceRequest>(context);
       attendanceParams.position = position;
-      if(args!=null)
-      bloc.performAttendance(attendanceParams, args);
+      if(args!=null) {
+        // The position is taken: release the location stream so the boundary
+        // monitoring opens its own one (with the background notification).
+        cancelLocationUpdates();
+        bloc.performAttendance(attendanceParams, args);
+      }
     }
 
   }
@@ -175,19 +183,59 @@ class CashiftAttendancePage
   Future<void> fetchCurrentLocation() async {
     try {
       final stream = await LocationService.startPositionStream();
-      stream.listen((event) {
+      locationSubscription = stream.listen((event) {
         print('locationStream ${event.latitude}');
           position = LocationData.fromMap({'latitude':event.latitude,'longitude':event.longitude,'isMock':event.isMocked,
           'accuracy':event.accuracy});
           locationStream.setData(position);
       });
+      // During the boundary monitoring the location stream is shared and sends
+      // a position only after moving, so take the current one now.
+      final current = await LocationService.determinePosition(context);
+      if (position == null) {
+        position = current;
+        locationStream.setData(position);
+      }
     } catch (e) {
       LocationService.handleFetchLocationException(e, context);
     }
   }
 
+  void cancelLocationUpdates() {
+    locationSubscription?.cancel();
+    locationSubscription = null;
+  }
+
+  @override
+  void onBackPress() {
+    cancelLocationUpdates();
+    super.onBackPress();
+  }
+
   @override
   void onSuccessDismissed(){
+    if (bloc.isRequiredGeofenceDisclosure()) {
+      showGeofenceDisclosure();
+      return;
+    }
    Navigator.pop(context, true);
+  }
+
+  /// Shown once, before the first boundary monitoring: the location is
+  /// checked during work only.
+  void showGeofenceDisclosure() {
+    bloc.setGeofenceDisclosureShown();
+    DialogsManager.showConfirmationAnimatedDialog(
+      context,
+      message: strings.geofence_disclosure_message,
+      hideCancelButton: true,
+      dismissible: false,
+      onConfirm: () async {
+        Navigator.pop(context);
+        // Android 13+: required to show the monitoring notification.
+        await Permission.notification.request();
+        Navigator.pop(context, true);
+      },
+    );
   }
 }
