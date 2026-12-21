@@ -4587,4 +4587,176 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get geofence_notification_text => 'يتم فحص موقعك أثناء الوردية فقط';
+
+  @override
+  String get device_not_supported_title => 'الجهاز غير مدعوم';
+
+  @override
+  String get device_not_supported_message =>
+      'لحمايتك وأمان بياناتك، لا يمكن تشغيل التطبيق على هذا الجهاز.';
+
+  @override
+  String get developer_mode_enabled_title => 'وضع المطور مُفعّل';
+
+  @override
+  String get developer_mode_enabled_message =>
+      'لحمايتك وأمان بياناتك، يرجى إيقاف خيارات المطور (Developer Options) من إعدادات الجهاز ثم إعادة فتح التطبيق.';
+
+  @override
+  String get profile_account_section => 'حسابي والبيانات';
+
+  @override
+  String get contact_us_section => 'تواصل معنا والدعم';
+
+  @override
+  String get whatsapp => 'واتساب';
+
+  @override
+  String get call_us => 'اتصال';
+
+  @override
+  String get website => 'الموقع الإلكتروني';
+
+  @override
+  String get profile_complete_badge => 'الحساب مكتمل';
+
+  @override
+  String get profile_resume_subtitle => 'تحديث بياناتك';
+
+  @override
+  String get profile_working_hours_subtitle => 'الورديات والدوام';
+
+  @override
+  String get profile_requests_subtitle => 'متابعة وتقديم';
+
+  @override
+  String get profile_activity_subtitle => 'السجل الكامل';
+
+  @override
+  String get profile_face_print_subtitle => 'للتحقق عند الحضور والطلبات';
+
+  @override
+  String get profile_places_subtitle => 'إدارة العناوين والمواقع';
+
+  @override
+  String get profile_attachments_subtitle => 'الهوية والمستندات';
+
+  @override
+  String get contact_us_hero_title => 'نحن هنا لمساعدتك';
+
+  @override
+  String get contact_us_hero_subtitle =>
+      'فريق الدعم الفني جاهز للرد على استفساراتك وملاحظاتك';
+
+  @override
+  String get contact_us_direct_channels => 'قنوات التواصل المباشر';
+
+  @override
+  String get contact_us_send_message => 'أرسل لنا رسالة';
+
+  @override
+  String get contact_us_topic => 'نوع الاستفسار';
+
+  @override
+  String get contact_us_topic_hint => 'اختر نوع الاستفسار';
+
+  @override
+  String get contact_us_subject => 'عنوان الرسالة';
+
+  @override
+  String get contact_us_subject_hint => 'اكتب عنواناً مختصراً للموضوع';
+
+  @override
+  String get contact_us_message => 'تفاصيل الرسالة';
+
+  @override
+  String get contact_us_message_hint => 'اشرح استفسارك أو مشكلتك بالتفصيل...';
+
+  @override
+  String get contact_us_copied => 'تم النسخ إلى الحافظة';
+
+  @override
+  String get contact_us_message_sent =>
+      'تم إرسال رسالتك بنجاح، سيتواصل معك فريق الدعم قريباً';
+
+  @override
+  String get contact_us_more => 'صفحة التواصل';
+
+  @override
+  String get profile_personal_section => 'البيانات الشخصية';
+
+  @override
+  String get profile_work_section => 'العمل والنشاط';
+
+  @override
+  String get request_our_services => 'اطلب خدماتنا';
+
+  @override
+  String get request_our_services_for_companies => 'اطلب خدمات كاش شفت لشركتك';
+
+  @override
+  String get request_our_services_subtitle =>
+      'أدخل بيانات شركتك وسيتواصل معك فريق الأعمال في أقرب وقت';
+
+  @override
+  String get client_lead_form_title => 'بيانات طلب الخدمة';
+
+  @override
+  String get client_lead_company_name => 'اسم الشركة';
+
+  @override
+  String get client_lead_company_name_hint => 'مثال: شركة المثال للتجارة';
+
+  @override
+  String get client_lead_cr_number => 'رقم السجل التجاري / الرقم الوطني الموحد';
+
+  @override
+  String get client_lead_cr_number_hint => '10 أرقام (يبدأ بـ 1 إلى 5 أو 7)';
+
+  @override
+  String get client_lead_phone => 'رقم الجوال';
+
+  @override
+  String get client_lead_phone_hint => '05XXXXXXXX';
+
+  @override
+  String get client_lead_business_field => 'مجال العمل';
+
+  @override
+  String get client_lead_business_field_hint => 'مثال: تجزئة، ضيافة، لوجستيات';
+
+  @override
+  String get client_lead_notes => 'ملاحظات إضافية (اختياري)';
+
+  @override
+  String get client_lead_notes_hint => 'مثال: نحتاج 20 موظفاً للموسم...';
+
+  @override
+  String get submit_service_request => 'إرسال الطلب';
+
+  @override
+  String get client_lead_company_name_error =>
+      'اسم الشركة يجب أن يكون بين 2 و 200 حرف';
+
+  @override
+  String get client_lead_cr_number_error =>
+      'رقم السجل يجب أن يكون 10 أرقام ويبدأ بـ 1 إلى 5 أو 7 بدون حروف';
+
+  @override
+  String get client_lead_phone_error =>
+      'رقم الجوال يجب أن يكون رقم جوال سعودي، مثل 05XXXXXXXX';
+
+  @override
+  String get client_lead_business_field_error =>
+      'مجال العمل يجب أن يكون بين 2 و 150 حرف';
+
+  @override
+  String get client_lead_notes_error => 'الملاحظات يجب ألا تتجاوز 1000 حرف';
+
+  @override
+  String get client_lead_rate_limit_error =>
+      'تم إرسال طلبات كثيرة، يرجى المحاولة لاحقاً';
+
+  @override
+  String get client_lead_fix_errors_message => 'يرجى تصحيح البيانات الموضحة';
 }

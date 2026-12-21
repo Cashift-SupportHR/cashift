@@ -57,6 +57,8 @@ import '../../presentation/presentationUser/logistics_request/data/models/index.
 import '../../presentation/presentationUser/mana_delivery/data/models/index.dart';
 import '../../presentation/presentationUser/mana_delivery/data/models/my_order_prams.dart';
 import '../../presentation/presentationUser/pledgesAndGeneralization/data/models/pledge_generalization_dto.dart';
+import 'package:shiftapp/presentation/presentationUser/profile/contact_us/data/models/contact_us_params.dart';
+import 'package:shiftapp/presentation/presentationUser/profile/contact_us/data/models/contact_info_dto.dart';
 import '../../presentation/presentationUser/profile/requests/data/models/terms_and_conditions_requests_prams.dart';
 import '../../presentation/presentationUser/profile/requests/data/models/add_request_prams.dart';
 import '../../presentation/presentationUser/profile/requests/data/models/confirm_reques_prams.dart';
@@ -1000,5 +1002,12 @@ abstract class UserEndpoint {
 
   @GET('/v1/DeliveryOrder/GetMyDeliveryOrders')
   Future<ApiResponse<MyOrderDto>> fetchMyOrders(@Queries() MyOrderPrams params);
+
+  // Contact Us
+  @GET('/v1/ContactInfo/Get')
+  Future<ApiResponse<ContactInfoDto>> fetchContactInfo();
+
+  @POST('/v1/ClientLeads/Submit')
+  Future<ApiResponse> submitContactUs(@Body() ContactUsParams params);
 
 }

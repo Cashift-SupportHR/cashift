@@ -1509,10 +1509,10 @@ class S {
     return Intl.message('Profile', name: 'account', desc: '', args: []);
   }
 
-  /// `general settings`
+  /// `General Settings`
   String get general_settings {
     return Intl.message(
-      'general settings',
+      'General Settings',
       name: 'general_settings',
       desc: '',
       args: [],
@@ -12630,6 +12630,531 @@ class S {
     return Intl.message(
       'Your location is checked during the shift only',
       name: 'geofence_notification_text',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Device Not Supported`
+  String get device_not_supported_title {
+    return Intl.message(
+      'Device Not Supported',
+      name: 'device_not_supported_title',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `For your security, this app cannot run on this device.`
+  String get device_not_supported_message {
+    return Intl.message(
+      'For your security, this app cannot run on this device.',
+      name: 'device_not_supported_message',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Developer Mode Enabled`
+  String get developer_mode_enabled_title {
+    return Intl.message(
+      'Developer Mode Enabled',
+      name: 'developer_mode_enabled_title',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `For your security, please disable Developer Options in your device settings and reopen the app.`
+  String get developer_mode_enabled_message {
+    return Intl.message(
+      'For your security, please disable Developer Options in your device settings and reopen the app.',
+      name: 'developer_mode_enabled_message',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Account & Data`
+  String get profile_account_section {
+    return Intl.message(
+      'Account & Data',
+      name: 'profile_account_section',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Contact Us & Support`
+  String get contact_us_section {
+    return Intl.message(
+      'Contact Us & Support',
+      name: 'contact_us_section',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `WhatsApp`
+  String get whatsapp {
+    return Intl.message('WhatsApp', name: 'whatsapp', desc: '', args: []);
+  }
+
+  /// `Call`
+  String get call_us {
+    return Intl.message('Call', name: 'call_us', desc: '', args: []);
+  }
+
+  /// `Website`
+  String get website {
+    return Intl.message('Website', name: 'website', desc: '', args: []);
+  }
+
+  /// `Profile Complete`
+  String get profile_complete_badge {
+    return Intl.message(
+      'Profile Complete',
+      name: 'profile_complete_badge',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Update your CV`
+  String get profile_resume_subtitle {
+    return Intl.message(
+      'Update your CV',
+      name: 'profile_resume_subtitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Shifts & schedule`
+  String get profile_working_hours_subtitle {
+    return Intl.message(
+      'Shifts & schedule',
+      name: 'profile_working_hours_subtitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Track & submit`
+  String get profile_requests_subtitle {
+    return Intl.message(
+      'Track & submit',
+      name: 'profile_requests_subtitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Full history`
+  String get profile_activity_subtitle {
+    return Intl.message(
+      'Full history',
+      name: 'profile_activity_subtitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `For attendance & requests`
+  String get profile_face_print_subtitle {
+    return Intl.message(
+      'For attendance & requests',
+      name: 'profile_face_print_subtitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Saved addresses & sites`
+  String get profile_places_subtitle {
+    return Intl.message(
+      'Saved addresses & sites',
+      name: 'profile_places_subtitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `ID & documents`
+  String get profile_attachments_subtitle {
+    return Intl.message(
+      'ID & documents',
+      name: 'profile_attachments_subtitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `We're here to help`
+  String get contact_us_hero_title {
+    return Intl.message(
+      'We\'re here to help',
+      name: 'contact_us_hero_title',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Our support team is ready to answer your questions and feedback`
+  String get contact_us_hero_subtitle {
+    return Intl.message(
+      'Our support team is ready to answer your questions and feedback',
+      name: 'contact_us_hero_subtitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Direct Contact Channels`
+  String get contact_us_direct_channels {
+    return Intl.message(
+      'Direct Contact Channels',
+      name: 'contact_us_direct_channels',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Send Us a Message`
+  String get contact_us_send_message {
+    return Intl.message(
+      'Send Us a Message',
+      name: 'contact_us_send_message',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Inquiry Type`
+  String get contact_us_topic {
+    return Intl.message(
+      'Inquiry Type',
+      name: 'contact_us_topic',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Select inquiry type`
+  String get contact_us_topic_hint {
+    return Intl.message(
+      'Select inquiry type',
+      name: 'contact_us_topic_hint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Subject`
+  String get contact_us_subject {
+    return Intl.message(
+      'Subject',
+      name: 'contact_us_subject',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Write a brief subject`
+  String get contact_us_subject_hint {
+    return Intl.message(
+      'Write a brief subject',
+      name: 'contact_us_subject_hint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Message Details`
+  String get contact_us_message {
+    return Intl.message(
+      'Message Details',
+      name: 'contact_us_message',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Describe your question or issue in detail...`
+  String get contact_us_message_hint {
+    return Intl.message(
+      'Describe your question or issue in detail...',
+      name: 'contact_us_message_hint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Copied to clipboard`
+  String get contact_us_copied {
+    return Intl.message(
+      'Copied to clipboard',
+      name: 'contact_us_copied',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Your message has been sent. Our support team will contact you soon.`
+  String get contact_us_message_sent {
+    return Intl.message(
+      'Your message has been sent. Our support team will contact you soon.',
+      name: 'contact_us_message_sent',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Contact Page`
+  String get contact_us_more {
+    return Intl.message(
+      'Contact Page',
+      name: 'contact_us_more',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Personal Information`
+  String get profile_personal_section {
+    return Intl.message(
+      'Personal Information',
+      name: 'profile_personal_section',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Work & Activity`
+  String get profile_work_section {
+    return Intl.message(
+      'Work & Activity',
+      name: 'profile_work_section',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Request Our Services`
+  String get request_our_services {
+    return Intl.message(
+      'Request Our Services',
+      name: 'request_our_services',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Request Cashift Services for Your Company`
+  String get request_our_services_for_companies {
+    return Intl.message(
+      'Request Cashift Services for Your Company',
+      name: 'request_our_services_for_companies',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Enter your company details and our business team will contact you shortly`
+  String get request_our_services_subtitle {
+    return Intl.message(
+      'Enter your company details and our business team will contact you shortly',
+      name: 'request_our_services_subtitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Service Request Details`
+  String get client_lead_form_title {
+    return Intl.message(
+      'Service Request Details',
+      name: 'client_lead_form_title',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Company Name`
+  String get client_lead_company_name {
+    return Intl.message(
+      'Company Name',
+      name: 'client_lead_company_name',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `e.g., Example Trading Co.`
+  String get client_lead_company_name_hint {
+    return Intl.message(
+      'e.g., Example Trading Co.',
+      name: 'client_lead_company_name_hint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Commercial Registration / Unified Number`
+  String get client_lead_cr_number {
+    return Intl.message(
+      'Commercial Registration / Unified Number',
+      name: 'client_lead_cr_number',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `10 digits starting with 1-5 or 7`
+  String get client_lead_cr_number_hint {
+    return Intl.message(
+      '10 digits starting with 1-5 or 7',
+      name: 'client_lead_cr_number_hint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Mobile Number`
+  String get client_lead_phone {
+    return Intl.message(
+      'Mobile Number',
+      name: 'client_lead_phone',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `05XXXXXXXX`
+  String get client_lead_phone_hint {
+    return Intl.message(
+      '05XXXXXXXX',
+      name: 'client_lead_phone_hint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Business Field`
+  String get client_lead_business_field {
+    return Intl.message(
+      'Business Field',
+      name: 'client_lead_business_field',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `e.g., Retail, Hospitality, Logistics`
+  String get client_lead_business_field_hint {
+    return Intl.message(
+      'e.g., Retail, Hospitality, Logistics',
+      name: 'client_lead_business_field_hint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Additional Notes (Optional)`
+  String get client_lead_notes {
+    return Intl.message(
+      'Additional Notes (Optional)',
+      name: 'client_lead_notes',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `e.g., We need 20 seasonal staff...`
+  String get client_lead_notes_hint {
+    return Intl.message(
+      'e.g., We need 20 seasonal staff...',
+      name: 'client_lead_notes_hint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Submit Request`
+  String get submit_service_request {
+    return Intl.message(
+      'Submit Request',
+      name: 'submit_service_request',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Company name must be between 2 and 200 characters`
+  String get client_lead_company_name_error {
+    return Intl.message(
+      'Company name must be between 2 and 200 characters',
+      name: 'client_lead_company_name_error',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `CR number must be 10 digits starting with 1-5 or 7 with no letters`
+  String get client_lead_cr_number_error {
+    return Intl.message(
+      'CR number must be 10 digits starting with 1-5 or 7 with no letters',
+      name: 'client_lead_cr_number_error',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Phone number must be a valid Saudi mobile number, e.g. 05XXXXXXXX`
+  String get client_lead_phone_error {
+    return Intl.message(
+      'Phone number must be a valid Saudi mobile number, e.g. 05XXXXXXXX',
+      name: 'client_lead_phone_error',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Business field must be between 2 and 150 characters`
+  String get client_lead_business_field_error {
+    return Intl.message(
+      'Business field must be between 2 and 150 characters',
+      name: 'client_lead_business_field_error',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Notes must not exceed 1000 characters`
+  String get client_lead_notes_error {
+    return Intl.message(
+      'Notes must not exceed 1000 characters',
+      name: 'client_lead_notes_error',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Too many requests sent, please try again later`
+  String get client_lead_rate_limit_error {
+    return Intl.message(
+      'Too many requests sent, please try again later',
+      name: 'client_lead_rate_limit_error',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Please correct the highlighted fields`
+  String get client_lead_fix_errors_message {
+    return Intl.message(
+      'Please correct the highlighted fields',
+      name: 'client_lead_fix_errors_message',
       desc: '',
       args: [],
     );

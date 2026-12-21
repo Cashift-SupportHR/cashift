@@ -424,6 +424,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "calculation_method": MessageLookupByLibrary.simpleMessage(
       "calculation method",
     ),
+    "call_us": MessageLookupByLibrary.simpleMessage("Call"),
     "camera": MessageLookupByLibrary.simpleMessage("Camera"),
     "camera_add": MessageLookupByLibrary.simpleMessage("Add camera"),
     "camera_code": MessageLookupByLibrary.simpleMessage("Camera code"),
@@ -535,6 +536,58 @@ class MessageLookup extends MessageLookupByLibrary {
     "click_to_reload": MessageLookupByLibrary.simpleMessage("reload"),
     "clicking_check_mark_means_you_agree": MessageLookupByLibrary.simpleMessage(
       "By clicking the check mark means you agree",
+    ),
+    "client_lead_business_field": MessageLookupByLibrary.simpleMessage(
+      "Business Field",
+    ),
+    "client_lead_business_field_error": MessageLookupByLibrary.simpleMessage(
+      "Business field must be between 2 and 150 characters",
+    ),
+    "client_lead_business_field_hint": MessageLookupByLibrary.simpleMessage(
+      "e.g., Retail, Hospitality, Logistics",
+    ),
+    "client_lead_company_name": MessageLookupByLibrary.simpleMessage(
+      "Company Name",
+    ),
+    "client_lead_company_name_error": MessageLookupByLibrary.simpleMessage(
+      "Company name must be between 2 and 200 characters",
+    ),
+    "client_lead_company_name_hint": MessageLookupByLibrary.simpleMessage(
+      "e.g., Example Trading Co.",
+    ),
+    "client_lead_cr_number": MessageLookupByLibrary.simpleMessage(
+      "Commercial Registration / Unified Number",
+    ),
+    "client_lead_cr_number_error": MessageLookupByLibrary.simpleMessage(
+      "CR number must be 10 digits starting with 1-5 or 7 with no letters",
+    ),
+    "client_lead_cr_number_hint": MessageLookupByLibrary.simpleMessage(
+      "10 digits starting with 1-5 or 7",
+    ),
+    "client_lead_fix_errors_message": MessageLookupByLibrary.simpleMessage(
+      "Please correct the highlighted fields",
+    ),
+    "client_lead_form_title": MessageLookupByLibrary.simpleMessage(
+      "Service Request Details",
+    ),
+    "client_lead_notes": MessageLookupByLibrary.simpleMessage(
+      "Additional Notes (Optional)",
+    ),
+    "client_lead_notes_error": MessageLookupByLibrary.simpleMessage(
+      "Notes must not exceed 1000 characters",
+    ),
+    "client_lead_notes_hint": MessageLookupByLibrary.simpleMessage(
+      "e.g., We need 20 seasonal staff...",
+    ),
+    "client_lead_phone": MessageLookupByLibrary.simpleMessage("Mobile Number"),
+    "client_lead_phone_error": MessageLookupByLibrary.simpleMessage(
+      "Phone number must be a valid Saudi mobile number, e.g. 05XXXXXXXX",
+    ),
+    "client_lead_phone_hint": MessageLookupByLibrary.simpleMessage(
+      "05XXXXXXXX",
+    ),
+    "client_lead_rate_limit_error": MessageLookupByLibrary.simpleMessage(
+      "Too many requests sent, please try again later",
     ),
     "code_appear_here": MessageLookupByLibrary.simpleMessage(
       "Code will appear here",
@@ -648,6 +701,42 @@ class MessageLookup extends MessageLookupByLibrary {
       "Yes, I agree to these commitments.",
     ),
     "connect_code": MessageLookupByLibrary.simpleMessage("Connect Code : "),
+    "contact_us_copied": MessageLookupByLibrary.simpleMessage(
+      "Copied to clipboard",
+    ),
+    "contact_us_direct_channels": MessageLookupByLibrary.simpleMessage(
+      "Direct Contact Channels",
+    ),
+    "contact_us_hero_subtitle": MessageLookupByLibrary.simpleMessage(
+      "Our support team is ready to answer your questions and feedback",
+    ),
+    "contact_us_hero_title": MessageLookupByLibrary.simpleMessage(
+      "We\'re here to help",
+    ),
+    "contact_us_message": MessageLookupByLibrary.simpleMessage(
+      "Message Details",
+    ),
+    "contact_us_message_hint": MessageLookupByLibrary.simpleMessage(
+      "Describe your question or issue in detail...",
+    ),
+    "contact_us_message_sent": MessageLookupByLibrary.simpleMessage(
+      "Your message has been sent. Our support team will contact you soon.",
+    ),
+    "contact_us_more": MessageLookupByLibrary.simpleMessage("Contact Page"),
+    "contact_us_section": MessageLookupByLibrary.simpleMessage(
+      "Contact Us & Support",
+    ),
+    "contact_us_send_message": MessageLookupByLibrary.simpleMessage(
+      "Send Us a Message",
+    ),
+    "contact_us_subject": MessageLookupByLibrary.simpleMessage("Subject"),
+    "contact_us_subject_hint": MessageLookupByLibrary.simpleMessage(
+      "Write a brief subject",
+    ),
+    "contact_us_topic": MessageLookupByLibrary.simpleMessage("Inquiry Type"),
+    "contact_us_topic_hint": MessageLookupByLibrary.simpleMessage(
+      "Select inquiry type",
+    ),
     "contract_clause": MessageLookupByLibrary.simpleMessage("Contract clause"),
     "contractual_power_number": MessageLookupByLibrary.simpleMessage(
       "Contractual power number",
@@ -785,6 +874,18 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "determine_shift_hours": MessageLookupByLibrary.simpleMessage(
       "Determine Shift Hours",
+    ),
+    "developer_mode_enabled_message": MessageLookupByLibrary.simpleMessage(
+      "For your security, please disable Developer Options in your device settings and reopen the app.",
+    ),
+    "developer_mode_enabled_title": MessageLookupByLibrary.simpleMessage(
+      "Developer Mode Enabled",
+    ),
+    "device_not_supported_message": MessageLookupByLibrary.simpleMessage(
+      "For your security, this app cannot run on this device.",
+    ),
+    "device_not_supported_title": MessageLookupByLibrary.simpleMessage(
+      "Device Not Supported",
     ),
     "did_not_receive_code": MessageLookupByLibrary.simpleMessage(
       "Didn\'t receive the code?",
@@ -1090,7 +1191,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "General conditions",
     ),
     "general_settings": MessageLookupByLibrary.simpleMessage(
-      "general settings",
+      "General Settings",
     ),
     "generalizations": MessageLookupByLibrary.simpleMessage("Generalization"),
     "geofence_disclosure_message": MessageLookupByLibrary.simpleMessage(
@@ -1826,6 +1927,39 @@ class MessageLookup extends MessageLookupByLibrary {
     "private": MessageLookupByLibrary.simpleMessage("Exclusively"),
     "procedures": MessageLookupByLibrary.simpleMessage("Procedures"),
     "profile": MessageLookupByLibrary.simpleMessage("Profile"),
+    "profile_account_section": MessageLookupByLibrary.simpleMessage(
+      "Account & Data",
+    ),
+    "profile_activity_subtitle": MessageLookupByLibrary.simpleMessage(
+      "Full history",
+    ),
+    "profile_attachments_subtitle": MessageLookupByLibrary.simpleMessage(
+      "ID & documents",
+    ),
+    "profile_complete_badge": MessageLookupByLibrary.simpleMessage(
+      "Profile Complete",
+    ),
+    "profile_face_print_subtitle": MessageLookupByLibrary.simpleMessage(
+      "For attendance & requests",
+    ),
+    "profile_personal_section": MessageLookupByLibrary.simpleMessage(
+      "Personal Information",
+    ),
+    "profile_places_subtitle": MessageLookupByLibrary.simpleMessage(
+      "Saved addresses & sites",
+    ),
+    "profile_requests_subtitle": MessageLookupByLibrary.simpleMessage(
+      "Track & submit",
+    ),
+    "profile_resume_subtitle": MessageLookupByLibrary.simpleMessage(
+      "Update your CV",
+    ),
+    "profile_work_section": MessageLookupByLibrary.simpleMessage(
+      "Work & Activity",
+    ),
+    "profile_working_hours_subtitle": MessageLookupByLibrary.simpleMessage(
+      "Shifts & schedule",
+    ),
     "project": MessageLookupByLibrary.simpleMessage("the project"),
     "project_added_manage_projects_list": MessageLookupByLibrary.simpleMessage(
       "The project will be added to the Manage Projects list.",
@@ -1951,6 +2085,15 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "request_has_been_rejected_message": MessageLookupByLibrary.simpleMessage(
       "Please write the reason for the rejection and then confirm the rejection",
+    ),
+    "request_our_services": MessageLookupByLibrary.simpleMessage(
+      "Request Our Services",
+    ),
+    "request_our_services_for_companies": MessageLookupByLibrary.simpleMessage(
+      "Request Cashift Services for Your Company",
+    ),
+    "request_our_services_subtitle": MessageLookupByLibrary.simpleMessage(
+      "Enter your company details and our business team will contact you shortly",
     ),
     "request_track_attendance_departure": MessageLookupByLibrary.simpleMessage(
       "Request Track Attendance and Departure",
@@ -2381,6 +2524,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "stop": MessageLookupByLibrary.simpleMessage("Stop"),
     "street_name": MessageLookupByLibrary.simpleMessage("Street name"),
     "submission_date": MessageLookupByLibrary.simpleMessage("Submission date"),
+    "submit_service_request": MessageLookupByLibrary.simpleMessage(
+      "Submit Request",
+    ),
     "submit_your_request": MessageLookupByLibrary.simpleMessage(
       "A request to deposit the amount will be submitted to your account.",
     ),
@@ -2807,6 +2953,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "It will be sent to the supervisor.",
     ),
     "ways_accept_job": MessageLookupByLibrary.simpleMessage("ways_accept_job"),
+    "website": MessageLookupByLibrary.simpleMessage("Website"),
     "weight": MessageLookupByLibrary.simpleMessage("Weight"),
     "welcome_log_in": MessageLookupByLibrary.simpleMessage("Welcome, log in"),
     "what_is_reason": MessageLookupByLibrary.simpleMessage("What is the?"),
@@ -2820,6 +2967,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "whats_reason_for_cancel": MessageLookupByLibrary.simpleMessage(
       "What is the reason for the apology for the job?",
     ),
+    "whatsapp": MessageLookupByLibrary.simpleMessage("WhatsApp"),
     "why_not_attended": MessageLookupByLibrary.simpleMessage(
       "Why can\'t you attend?",
     ),

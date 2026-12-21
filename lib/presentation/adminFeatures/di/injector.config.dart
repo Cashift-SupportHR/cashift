@@ -523,6 +523,12 @@ import '../projectsManagement/presentation/addNewProject/bloc/project_successful
 import '../projectsManagement/presentation/projectsManagement/bloc/projects_management_cubit.dart'
     as _i95;
 import '../punishments/data/datasource/punishments_provider.dart' as _i1070;
+import '../../presentationUser/profile/contact_us/data/data_sources/contact_us_api_provider.dart'
+    as _i1073;
+import '../../presentationUser/profile/contact_us/data/repositories/contact_us_repository.dart'
+    as _i1074;
+import '../../presentationUser/profile/contact_us/presentation/bloc/contact_us_cubit.dart'
+    as _i1075;
 import '../punishments/data/models/index.dart' as _i530;
 import '../punishments/data/repositories/punishments_repository.dart' as _i690;
 import '../punishments/presentation/addPunishment/bloc/add_punishment_bloc.dart'
@@ -1872,6 +1878,15 @@ Future<_i174.GetIt> $initGetIt(
       gh<_i870.CompaniesUseCase>(),
       gh<_i471.UsersManagementRepository>(),
     ),
+  );
+  gh.factory<_i1073.ContactUsAPI>(
+    () => _i1073.ContactUsAPI(api: gh<_i1029.UserEndpoint>()),
+  );
+  gh.factory<_i1074.ContactUsRepository>(
+    () => _i1074.ContactUsRepository(gh<_i1073.ContactUsAPI>()),
+  );
+  gh.factory<_i1075.ContactUsCubit>(
+    () => _i1075.ContactUsCubit(gh<_i1074.ContactUsRepository>()),
   );
   return getIt;
 }

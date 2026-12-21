@@ -578,7 +578,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get account => 'Profile';
 
   @override
-  String get general_settings => 'general settings';
+  String get general_settings => 'General Settings';
 
   @override
   String get personal_info => 'Personal info';
@@ -4654,4 +4654,181 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get geofence_notification_text =>
       'Your location is checked during the shift only';
+
+  @override
+  String get device_not_supported_title => 'Device Not Supported';
+
+  @override
+  String get device_not_supported_message =>
+      'For your security, this app cannot run on this device.';
+
+  @override
+  String get developer_mode_enabled_title => 'Developer Mode Enabled';
+
+  @override
+  String get developer_mode_enabled_message =>
+      'For your security, please disable Developer Options in your device settings and reopen the app.';
+
+  @override
+  String get profile_account_section => 'Account & Data';
+
+  @override
+  String get contact_us_section => 'Contact Us & Support';
+
+  @override
+  String get whatsapp => 'WhatsApp';
+
+  @override
+  String get call_us => 'Call';
+
+  @override
+  String get website => 'Website';
+
+  @override
+  String get profile_complete_badge => 'Profile Complete';
+
+  @override
+  String get profile_resume_subtitle => 'Update your CV';
+
+  @override
+  String get profile_working_hours_subtitle => 'Shifts & schedule';
+
+  @override
+  String get profile_requests_subtitle => 'Track & submit';
+
+  @override
+  String get profile_activity_subtitle => 'Full history';
+
+  @override
+  String get profile_face_print_subtitle => 'For attendance & requests';
+
+  @override
+  String get profile_places_subtitle => 'Saved addresses & sites';
+
+  @override
+  String get profile_attachments_subtitle => 'ID & documents';
+
+  @override
+  String get contact_us_hero_title => 'We\'re here to help';
+
+  @override
+  String get contact_us_hero_subtitle =>
+      'Our support team is ready to answer your questions and feedback';
+
+  @override
+  String get contact_us_direct_channels => 'Direct Contact Channels';
+
+  @override
+  String get contact_us_send_message => 'Send Us a Message';
+
+  @override
+  String get contact_us_topic => 'Inquiry Type';
+
+  @override
+  String get contact_us_topic_hint => 'Select inquiry type';
+
+  @override
+  String get contact_us_subject => 'Subject';
+
+  @override
+  String get contact_us_subject_hint => 'Write a brief subject';
+
+  @override
+  String get contact_us_message => 'Message Details';
+
+  @override
+  String get contact_us_message_hint =>
+      'Describe your question or issue in detail...';
+
+  @override
+  String get contact_us_copied => 'Copied to clipboard';
+
+  @override
+  String get contact_us_message_sent =>
+      'Your message has been sent. Our support team will contact you soon.';
+
+  @override
+  String get contact_us_more => 'Contact Page';
+
+  @override
+  String get profile_personal_section => 'Personal Information';
+
+  @override
+  String get profile_work_section => 'Work & Activity';
+
+  @override
+  String get request_our_services => 'Request Our Services';
+
+  @override
+  String get request_our_services_for_companies =>
+      'Request Cashift Services for Your Company';
+
+  @override
+  String get request_our_services_subtitle =>
+      'Enter your company details and our business team will contact you shortly';
+
+  @override
+  String get client_lead_form_title => 'Service Request Details';
+
+  @override
+  String get client_lead_company_name => 'Company Name';
+
+  @override
+  String get client_lead_company_name_hint => 'e.g., Example Trading Co.';
+
+  @override
+  String get client_lead_cr_number =>
+      'Commercial Registration / Unified Number';
+
+  @override
+  String get client_lead_cr_number_hint => '10 digits starting with 1-5 or 7';
+
+  @override
+  String get client_lead_phone => 'Mobile Number';
+
+  @override
+  String get client_lead_phone_hint => '05XXXXXXXX';
+
+  @override
+  String get client_lead_business_field => 'Business Field';
+
+  @override
+  String get client_lead_business_field_hint =>
+      'e.g., Retail, Hospitality, Logistics';
+
+  @override
+  String get client_lead_notes => 'Additional Notes (Optional)';
+
+  @override
+  String get client_lead_notes_hint => 'e.g., We need 20 seasonal staff...';
+
+  @override
+  String get submit_service_request => 'Submit Request';
+
+  @override
+  String get client_lead_company_name_error =>
+      'Company name must be between 2 and 200 characters';
+
+  @override
+  String get client_lead_cr_number_error =>
+      'CR number must be 10 digits starting with 1-5 or 7 with no letters';
+
+  @override
+  String get client_lead_phone_error =>
+      'Phone number must be a valid Saudi mobile number, e.g. 05XXXXXXXX';
+
+  @override
+  String get client_lead_business_field_error =>
+      'Business field must be between 2 and 150 characters';
+
+  @override
+  String get client_lead_notes_error => 'Notes must not exceed 1000 characters';
+
+  @override
+  String get client_lead_rate_limit_error =>
+      'Too many requests sent, please try again later';
+
+  @override
+  String get client_lead_fix_errors_message =>
+      'Please correct the highlighted fields';
 }

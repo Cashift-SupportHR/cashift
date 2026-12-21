@@ -400,6 +400,7 @@ class MessageLookup extends MessageLookupByLibrary {
       " الصيانة والأعطال",
     ),
     "calculation_method": MessageLookupByLibrary.simpleMessage("طريقة الحساب "),
+    "call_us": MessageLookupByLibrary.simpleMessage("اتصال"),
     "camera": MessageLookupByLibrary.simpleMessage("الكاميرا"),
     "camera_add": MessageLookupByLibrary.simpleMessage("اضافة كاميرا"),
     "camera_code": MessageLookupByLibrary.simpleMessage("كود الكاميرا"),
@@ -503,6 +504,58 @@ class MessageLookup extends MessageLookupByLibrary {
     "click_to_reload": MessageLookupByLibrary.simpleMessage("إعادة تحميل"),
     "clicking_check_mark_means_you_agree": MessageLookupByLibrary.simpleMessage(
       "الضغط علي علامة المربع يعني الموافقة",
+    ),
+    "client_lead_business_field": MessageLookupByLibrary.simpleMessage(
+      "مجال العمل",
+    ),
+    "client_lead_business_field_error": MessageLookupByLibrary.simpleMessage(
+      "مجال العمل يجب أن يكون بين 2 و 150 حرف",
+    ),
+    "client_lead_business_field_hint": MessageLookupByLibrary.simpleMessage(
+      "مثال: تجزئة، ضيافة، لوجستيات",
+    ),
+    "client_lead_company_name": MessageLookupByLibrary.simpleMessage(
+      "اسم الشركة",
+    ),
+    "client_lead_company_name_error": MessageLookupByLibrary.simpleMessage(
+      "اسم الشركة يجب أن يكون بين 2 و 200 حرف",
+    ),
+    "client_lead_company_name_hint": MessageLookupByLibrary.simpleMessage(
+      "مثال: شركة المثال للتجارة",
+    ),
+    "client_lead_cr_number": MessageLookupByLibrary.simpleMessage(
+      "رقم السجل التجاري / الرقم الوطني الموحد",
+    ),
+    "client_lead_cr_number_error": MessageLookupByLibrary.simpleMessage(
+      "رقم السجل يجب أن يكون 10 أرقام ويبدأ بـ 1 إلى 5 أو 7 بدون حروف",
+    ),
+    "client_lead_cr_number_hint": MessageLookupByLibrary.simpleMessage(
+      "10 أرقام (يبدأ بـ 1 إلى 5 أو 7)",
+    ),
+    "client_lead_fix_errors_message": MessageLookupByLibrary.simpleMessage(
+      "يرجى تصحيح البيانات الموضحة",
+    ),
+    "client_lead_form_title": MessageLookupByLibrary.simpleMessage(
+      "بيانات طلب الخدمة",
+    ),
+    "client_lead_notes": MessageLookupByLibrary.simpleMessage(
+      "ملاحظات إضافية (اختياري)",
+    ),
+    "client_lead_notes_error": MessageLookupByLibrary.simpleMessage(
+      "الملاحظات يجب ألا تتجاوز 1000 حرف",
+    ),
+    "client_lead_notes_hint": MessageLookupByLibrary.simpleMessage(
+      "مثال: نحتاج 20 موظفاً للموسم...",
+    ),
+    "client_lead_phone": MessageLookupByLibrary.simpleMessage("رقم الجوال"),
+    "client_lead_phone_error": MessageLookupByLibrary.simpleMessage(
+      "رقم الجوال يجب أن يكون رقم جوال سعودي، مثل 05XXXXXXXX",
+    ),
+    "client_lead_phone_hint": MessageLookupByLibrary.simpleMessage(
+      "05XXXXXXXX",
+    ),
+    "client_lead_rate_limit_error": MessageLookupByLibrary.simpleMessage(
+      "تم إرسال طلبات كثيرة، يرجى المحاولة لاحقاً",
     ),
     "code_appear_here": MessageLookupByLibrary.simpleMessage(
       "سيظهر الكود هنا ",
@@ -610,6 +663,42 @@ class MessageLookup extends MessageLookupByLibrary {
       "نعم أوافق علي هذه التعهدات",
     ),
     "connect_code": MessageLookupByLibrary.simpleMessage("رمز التواصل : "),
+    "contact_us_copied": MessageLookupByLibrary.simpleMessage(
+      "تم النسخ إلى الحافظة",
+    ),
+    "contact_us_direct_channels": MessageLookupByLibrary.simpleMessage(
+      "قنوات التواصل المباشر",
+    ),
+    "contact_us_hero_subtitle": MessageLookupByLibrary.simpleMessage(
+      "فريق الدعم الفني جاهز للرد على استفساراتك وملاحظاتك",
+    ),
+    "contact_us_hero_title": MessageLookupByLibrary.simpleMessage(
+      "نحن هنا لمساعدتك",
+    ),
+    "contact_us_message": MessageLookupByLibrary.simpleMessage(
+      "تفاصيل الرسالة",
+    ),
+    "contact_us_message_hint": MessageLookupByLibrary.simpleMessage(
+      "اشرح استفسارك أو مشكلتك بالتفصيل...",
+    ),
+    "contact_us_message_sent": MessageLookupByLibrary.simpleMessage(
+      "تم إرسال رسالتك بنجاح، سيتواصل معك فريق الدعم قريباً",
+    ),
+    "contact_us_more": MessageLookupByLibrary.simpleMessage("صفحة التواصل"),
+    "contact_us_section": MessageLookupByLibrary.simpleMessage(
+      "تواصل معنا والدعم",
+    ),
+    "contact_us_send_message": MessageLookupByLibrary.simpleMessage(
+      "أرسل لنا رسالة",
+    ),
+    "contact_us_subject": MessageLookupByLibrary.simpleMessage("عنوان الرسالة"),
+    "contact_us_subject_hint": MessageLookupByLibrary.simpleMessage(
+      "اكتب عنواناً مختصراً للموضوع",
+    ),
+    "contact_us_topic": MessageLookupByLibrary.simpleMessage("نوع الاستفسار"),
+    "contact_us_topic_hint": MessageLookupByLibrary.simpleMessage(
+      "اختر نوع الاستفسار",
+    ),
     "contract_clause": MessageLookupByLibrary.simpleMessage("شرط العقد"),
     "contractual_power_number": MessageLookupByLibrary.simpleMessage(
       "رقم القوة التعاقدية",
@@ -727,6 +816,18 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "determine_shift_hours": MessageLookupByLibrary.simpleMessage(
       "حدد مواعيد العمل",
+    ),
+    "developer_mode_enabled_message": MessageLookupByLibrary.simpleMessage(
+      "لحمايتك وأمان بياناتك، يرجى إيقاف خيارات المطور (Developer Options) من إعدادات الجهاز ثم إعادة فتح التطبيق.",
+    ),
+    "developer_mode_enabled_title": MessageLookupByLibrary.simpleMessage(
+      "وضع المطور مُفعّل",
+    ),
+    "device_not_supported_message": MessageLookupByLibrary.simpleMessage(
+      "لحمايتك وأمان بياناتك، لا يمكن تشغيل التطبيق على هذا الجهاز.",
+    ),
+    "device_not_supported_title": MessageLookupByLibrary.simpleMessage(
+      "الجهاز غير مدعوم",
     ),
     "did_not_receive_code": MessageLookupByLibrary.simpleMessage(
       "لم تستلم الكود؟",
@@ -1699,6 +1800,39 @@ class MessageLookup extends MessageLookupByLibrary {
     "private": MessageLookupByLibrary.simpleMessage("حصريا"),
     "procedures": MessageLookupByLibrary.simpleMessage("الاجراءات"),
     "profile": MessageLookupByLibrary.simpleMessage("الملف الشخصي"),
+    "profile_account_section": MessageLookupByLibrary.simpleMessage(
+      "حسابي والبيانات",
+    ),
+    "profile_activity_subtitle": MessageLookupByLibrary.simpleMessage(
+      "السجل الكامل",
+    ),
+    "profile_attachments_subtitle": MessageLookupByLibrary.simpleMessage(
+      "الهوية والمستندات",
+    ),
+    "profile_complete_badge": MessageLookupByLibrary.simpleMessage(
+      "الحساب مكتمل",
+    ),
+    "profile_face_print_subtitle": MessageLookupByLibrary.simpleMessage(
+      "للتحقق عند الحضور والطلبات",
+    ),
+    "profile_personal_section": MessageLookupByLibrary.simpleMessage(
+      "البيانات الشخصية",
+    ),
+    "profile_places_subtitle": MessageLookupByLibrary.simpleMessage(
+      "إدارة العناوين والمواقع",
+    ),
+    "profile_requests_subtitle": MessageLookupByLibrary.simpleMessage(
+      "متابعة وتقديم",
+    ),
+    "profile_resume_subtitle": MessageLookupByLibrary.simpleMessage(
+      "تحديث بياناتك",
+    ),
+    "profile_work_section": MessageLookupByLibrary.simpleMessage(
+      "العمل والنشاط",
+    ),
+    "profile_working_hours_subtitle": MessageLookupByLibrary.simpleMessage(
+      "الورديات والدوام",
+    ),
     "project": MessageLookupByLibrary.simpleMessage("المشروع "),
     "project_added_manage_projects_list": MessageLookupByLibrary.simpleMessage(
       "تم اضافة المشروع لقائمة ادارة المشاريع",
@@ -1808,6 +1942,15 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "request_has_been_rejected_message": MessageLookupByLibrary.simpleMessage(
       "برجاء كتابة سبب الرفض ثم تأكيد الرفض",
+    ),
+    "request_our_services": MessageLookupByLibrary.simpleMessage(
+      "اطلب خدماتنا",
+    ),
+    "request_our_services_for_companies": MessageLookupByLibrary.simpleMessage(
+      "اطلب خدمات كاش شفت لشركتك",
+    ),
+    "request_our_services_subtitle": MessageLookupByLibrary.simpleMessage(
+      "أدخل بيانات شركتك وسيتواصل معك فريق الأعمال في أقرب وقت",
     ),
     "request_track_attendance_departure": MessageLookupByLibrary.simpleMessage(
       "طلب تتبع الحضور والانصراف",
@@ -2203,6 +2346,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "stop": MessageLookupByLibrary.simpleMessage("إيقاف"),
     "street_name": MessageLookupByLibrary.simpleMessage("اسم الشارع"),
     "submission_date": MessageLookupByLibrary.simpleMessage("تاريخ التقديم"),
+    "submit_service_request": MessageLookupByLibrary.simpleMessage(
+      "إرسال الطلب",
+    ),
     "submit_your_request": MessageLookupByLibrary.simpleMessage(
       "سيتم تقديم طلبك لإيداع المبلغ  فى حسابك",
     ),
@@ -2589,6 +2735,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "سيتم ارساله للمشرف .",
     ),
     "ways_accept_job": MessageLookupByLibrary.simpleMessage("طرق قبول الوظيفه"),
+    "website": MessageLookupByLibrary.simpleMessage("الموقع الإلكتروني"),
     "weight": MessageLookupByLibrary.simpleMessage("الوزن"),
     "welcome_log_in": MessageLookupByLibrary.simpleMessage(
       "مرحبا بك قم بتسجيل دخولك",
@@ -2604,6 +2751,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "whats_reason_for_cancel": MessageLookupByLibrary.simpleMessage(
       "ما سبب الاعتذار عن الوظيفة",
     ),
+    "whatsapp": MessageLookupByLibrary.simpleMessage("واتساب"),
     "why_not_attended": MessageLookupByLibrary.simpleMessage(
       "لماذا لا يمكنك الحضور ؟",
     ),

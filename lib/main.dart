@@ -76,9 +76,15 @@ void main() async {
   HttpOverrides.global = MyHttpOverrides();
 
 
-  final secure = await DeviceSecurityService.isDeviceSecure();
-  if (!secure && !Config.isTestVersion) {
-    runApp(const UnsupportedDeviceScreen());
+  final securityStatus = await DeviceSecurityService.checkDeviceSecurity();
+  if (securityStatus != DeviceSecurityStatus.secure && !Config.isTestVersion) {
+    final localRepo = getIt.get<LocalRepository>();
+    runApp(
+      UnsupportedDeviceScreen(
+        status: securityStatus,
+        locale: Locale(localRepo.getLocal()),
+      ),
+    );
   } else {
     runApp(const RestartWidget(child: MyApp()));
   }

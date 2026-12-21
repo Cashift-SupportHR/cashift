@@ -10,6 +10,7 @@ import 'package:image_picker/image_picker.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:shiftapp/config.dart';
 import 'package:shiftapp/extensions/extensions.dart';
+import 'package:shiftapp/presentation/presentationUser/resources/colors.dart';
 import 'package:store_redirect/store_redirect.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:share_plus/share_plus.dart';
@@ -100,6 +101,33 @@ class AppUtils {
       await launch("tel://$phone");
     } else {
       throw 'Could not call $phone';
+    }
+  }
+
+  static Future<void> launchEmail({required String email}) async {
+    await launchExternalUrl(Uri(scheme: 'mailto', path: email));
+  }
+
+  static Future<void> copyToClipboard(
+    BuildContext context,
+    String value,
+  ) async {
+    await Clipboard.setData(ClipboardData(text: value));
+    if (!context.mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(context.getStrings().contact_us_copied),
+        backgroundColor: kPrimary,
+        duration: const Duration(seconds: 2),
+      ),
+    );
+  }
+
+  static Future<void> launchExternalUrl(Uri uri) async {
+    try {
+      await launchUrl(uri, mode: LaunchMode.externalApplication);
+    } catch (e) {
+      debugPrint('AppUtils.launchExternalUrl failed for $uri: $e');
     }
   }
 

@@ -9029,6 +9029,330 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'يتم فحص موقعك أثناء الوردية فقط'**
   String get geofence_notification_text;
+
+  /// No description provided for @device_not_supported_title.
+  ///
+  /// In ar, this message translates to:
+  /// **'الجهاز غير مدعوم'**
+  String get device_not_supported_title;
+
+  /// No description provided for @device_not_supported_message.
+  ///
+  /// In ar, this message translates to:
+  /// **'لحمايتك وأمان بياناتك، لا يمكن تشغيل التطبيق على هذا الجهاز.'**
+  String get device_not_supported_message;
+
+  /// No description provided for @developer_mode_enabled_title.
+  ///
+  /// In ar, this message translates to:
+  /// **'وضع المطور مُفعّل'**
+  String get developer_mode_enabled_title;
+
+  /// No description provided for @developer_mode_enabled_message.
+  ///
+  /// In ar, this message translates to:
+  /// **'لحمايتك وأمان بياناتك، يرجى إيقاف خيارات المطور (Developer Options) من إعدادات الجهاز ثم إعادة فتح التطبيق.'**
+  String get developer_mode_enabled_message;
+
+  /// No description provided for @profile_account_section.
+  ///
+  /// In ar, this message translates to:
+  /// **'حسابي والبيانات'**
+  String get profile_account_section;
+
+  /// No description provided for @contact_us_section.
+  ///
+  /// In ar, this message translates to:
+  /// **'تواصل معنا والدعم'**
+  String get contact_us_section;
+
+  /// No description provided for @whatsapp.
+  ///
+  /// In ar, this message translates to:
+  /// **'واتساب'**
+  String get whatsapp;
+
+  /// No description provided for @call_us.
+  ///
+  /// In ar, this message translates to:
+  /// **'اتصال'**
+  String get call_us;
+
+  /// No description provided for @website.
+  ///
+  /// In ar, this message translates to:
+  /// **'الموقع الإلكتروني'**
+  String get website;
+
+  /// No description provided for @profile_complete_badge.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحساب مكتمل'**
+  String get profile_complete_badge;
+
+  /// No description provided for @profile_resume_subtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تحديث بياناتك'**
+  String get profile_resume_subtitle;
+
+  /// No description provided for @profile_working_hours_subtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الورديات والدوام'**
+  String get profile_working_hours_subtitle;
+
+  /// No description provided for @profile_requests_subtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'متابعة وتقديم'**
+  String get profile_requests_subtitle;
+
+  /// No description provided for @profile_activity_subtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'السجل الكامل'**
+  String get profile_activity_subtitle;
+
+  /// No description provided for @profile_face_print_subtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'للتحقق عند الحضور والطلبات'**
+  String get profile_face_print_subtitle;
+
+  /// No description provided for @profile_places_subtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'إدارة العناوين والمواقع'**
+  String get profile_places_subtitle;
+
+  /// No description provided for @profile_attachments_subtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الهوية والمستندات'**
+  String get profile_attachments_subtitle;
+
+  /// No description provided for @contact_us_hero_title.
+  ///
+  /// In ar, this message translates to:
+  /// **'نحن هنا لمساعدتك'**
+  String get contact_us_hero_title;
+
+  /// No description provided for @contact_us_hero_subtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'فريق الدعم الفني جاهز للرد على استفساراتك وملاحظاتك'**
+  String get contact_us_hero_subtitle;
+
+  /// No description provided for @contact_us_direct_channels.
+  ///
+  /// In ar, this message translates to:
+  /// **'قنوات التواصل المباشر'**
+  String get contact_us_direct_channels;
+
+  /// No description provided for @contact_us_send_message.
+  ///
+  /// In ar, this message translates to:
+  /// **'أرسل لنا رسالة'**
+  String get contact_us_send_message;
+
+  /// No description provided for @contact_us_topic.
+  ///
+  /// In ar, this message translates to:
+  /// **'نوع الاستفسار'**
+  String get contact_us_topic;
+
+  /// No description provided for @contact_us_topic_hint.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر نوع الاستفسار'**
+  String get contact_us_topic_hint;
+
+  /// No description provided for @contact_us_subject.
+  ///
+  /// In ar, this message translates to:
+  /// **'عنوان الرسالة'**
+  String get contact_us_subject;
+
+  /// No description provided for @contact_us_subject_hint.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب عنواناً مختصراً للموضوع'**
+  String get contact_us_subject_hint;
+
+  /// No description provided for @contact_us_message.
+  ///
+  /// In ar, this message translates to:
+  /// **'تفاصيل الرسالة'**
+  String get contact_us_message;
+
+  /// No description provided for @contact_us_message_hint.
+  ///
+  /// In ar, this message translates to:
+  /// **'اشرح استفسارك أو مشكلتك بالتفصيل...'**
+  String get contact_us_message_hint;
+
+  /// No description provided for @contact_us_copied.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم النسخ إلى الحافظة'**
+  String get contact_us_copied;
+
+  /// No description provided for @contact_us_message_sent.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم إرسال رسالتك بنجاح، سيتواصل معك فريق الدعم قريباً'**
+  String get contact_us_message_sent;
+
+  /// No description provided for @contact_us_more.
+  ///
+  /// In ar, this message translates to:
+  /// **'صفحة التواصل'**
+  String get contact_us_more;
+
+  /// No description provided for @profile_personal_section.
+  ///
+  /// In ar, this message translates to:
+  /// **'البيانات الشخصية'**
+  String get profile_personal_section;
+
+  /// No description provided for @profile_work_section.
+  ///
+  /// In ar, this message translates to:
+  /// **'العمل والنشاط'**
+  String get profile_work_section;
+
+  /// No description provided for @request_our_services.
+  ///
+  /// In ar, this message translates to:
+  /// **'اطلب خدماتنا'**
+  String get request_our_services;
+
+  /// No description provided for @request_our_services_for_companies.
+  ///
+  /// In ar, this message translates to:
+  /// **'اطلب خدمات كاش شفت لشركتك'**
+  String get request_our_services_for_companies;
+
+  /// No description provided for @request_our_services_subtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'أدخل بيانات شركتك وسيتواصل معك فريق الأعمال في أقرب وقت'**
+  String get request_our_services_subtitle;
+
+  /// No description provided for @client_lead_form_title.
+  ///
+  /// In ar, this message translates to:
+  /// **'بيانات طلب الخدمة'**
+  String get client_lead_form_title;
+
+  /// No description provided for @client_lead_company_name.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسم الشركة'**
+  String get client_lead_company_name;
+
+  /// No description provided for @client_lead_company_name_hint.
+  ///
+  /// In ar, this message translates to:
+  /// **'مثال: شركة المثال للتجارة'**
+  String get client_lead_company_name_hint;
+
+  /// No description provided for @client_lead_cr_number.
+  ///
+  /// In ar, this message translates to:
+  /// **'رقم السجل التجاري / الرقم الوطني الموحد'**
+  String get client_lead_cr_number;
+
+  /// No description provided for @client_lead_cr_number_hint.
+  ///
+  /// In ar, this message translates to:
+  /// **'10 أرقام (يبدأ بـ 1 إلى 5 أو 7)'**
+  String get client_lead_cr_number_hint;
+
+  /// No description provided for @client_lead_phone.
+  ///
+  /// In ar, this message translates to:
+  /// **'رقم الجوال'**
+  String get client_lead_phone;
+
+  /// No description provided for @client_lead_phone_hint.
+  ///
+  /// In ar, this message translates to:
+  /// **'05XXXXXXXX'**
+  String get client_lead_phone_hint;
+
+  /// No description provided for @client_lead_business_field.
+  ///
+  /// In ar, this message translates to:
+  /// **'مجال العمل'**
+  String get client_lead_business_field;
+
+  /// No description provided for @client_lead_business_field_hint.
+  ///
+  /// In ar, this message translates to:
+  /// **'مثال: تجزئة، ضيافة، لوجستيات'**
+  String get client_lead_business_field_hint;
+
+  /// No description provided for @client_lead_notes.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملاحظات إضافية (اختياري)'**
+  String get client_lead_notes;
+
+  /// No description provided for @client_lead_notes_hint.
+  ///
+  /// In ar, this message translates to:
+  /// **'مثال: نحتاج 20 موظفاً للموسم...'**
+  String get client_lead_notes_hint;
+
+  /// No description provided for @submit_service_request.
+  ///
+  /// In ar, this message translates to:
+  /// **'إرسال الطلب'**
+  String get submit_service_request;
+
+  /// No description provided for @client_lead_company_name_error.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسم الشركة يجب أن يكون بين 2 و 200 حرف'**
+  String get client_lead_company_name_error;
+
+  /// No description provided for @client_lead_cr_number_error.
+  ///
+  /// In ar, this message translates to:
+  /// **'رقم السجل يجب أن يكون 10 أرقام ويبدأ بـ 1 إلى 5 أو 7 بدون حروف'**
+  String get client_lead_cr_number_error;
+
+  /// No description provided for @client_lead_phone_error.
+  ///
+  /// In ar, this message translates to:
+  /// **'رقم الجوال يجب أن يكون رقم جوال سعودي، مثل 05XXXXXXXX'**
+  String get client_lead_phone_error;
+
+  /// No description provided for @client_lead_business_field_error.
+  ///
+  /// In ar, this message translates to:
+  /// **'مجال العمل يجب أن يكون بين 2 و 150 حرف'**
+  String get client_lead_business_field_error;
+
+  /// No description provided for @client_lead_notes_error.
+  ///
+  /// In ar, this message translates to:
+  /// **'الملاحظات يجب ألا تتجاوز 1000 حرف'**
+  String get client_lead_notes_error;
+
+  /// No description provided for @client_lead_rate_limit_error.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم إرسال طلبات كثيرة، يرجى المحاولة لاحقاً'**
+  String get client_lead_rate_limit_error;
+
+  /// No description provided for @client_lead_fix_errors_message.
+  ///
+  /// In ar, this message translates to:
+  /// **'يرجى تصحيح البيانات الموضحة'**
+  String get client_lead_fix_errors_message;
 }
 
 class _AppLocalizationsDelegate
