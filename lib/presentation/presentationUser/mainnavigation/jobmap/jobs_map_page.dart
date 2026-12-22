@@ -5,7 +5,7 @@ import 'package:shiftapp/presentation/presentationUser/common/common_state.dart'
 import 'package:shiftapp/presentation/presentationUser/joboffers/bloc/job_offers_cubit.dart';
 
 import 'package:shiftapp/presentation/shared/components/error_handler_widget.dart';
-import 'package:shiftapp/presentation/shared/components/loading_widget.dart';
+import 'package:shiftapp/presentation/shared/components/shimmer/map_shimmer.dart';
 import 'package:shiftapp/domain/entities/job_offers/job_offer_dto.dart';
 import 'package:shiftapp/main_index.dart';
 import '../../../shared/components/base_widget.dart';
@@ -23,7 +23,7 @@ class JobsMapPage extends BaseWidget {
       bloc: bloc,
       builder: (BuildContext context, state) {
         if (state is LoadingState) {
-          return LoadingView();
+          return MapShimmer();
         }
 
         if (state is ErrorState) {

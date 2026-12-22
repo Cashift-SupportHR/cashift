@@ -5,6 +5,7 @@ import 'package:shiftapp/presentation/adminFeatures/overview/presentation/pages/
 import 'package:shiftapp/presentation/presentationUser/common/common_state.dart';
 import 'package:shiftapp/presentation/presentationUser/resources/colors.dart';
 import 'package:shiftapp/presentation/shared/components/base_widget_bloc.dart';
+import 'package:shiftapp/presentation/shared/components/shimmer/overview_shimmer.dart';
 import 'package:shiftapp/presentation/shared/components/toolbar/home_toolbar_widget.dart';
 import 'package:shiftapp/presentation/shared/home/pages/home_screen.dart';
 
@@ -20,6 +21,9 @@ class AdminOverviewPage
   bool initializeByKoin() {
     return false;
   }
+
+  @override
+  Widget loadingWidget() => OverviewShimmer();
 
   @override
   Widget buildWidget(BuildContext context, state) {

@@ -77,7 +77,7 @@ void main() async {
 
 
   final securityStatus = await DeviceSecurityService.checkDeviceSecurity();
-  if (securityStatus != DeviceSecurityStatus.secure && !Config.isTestVersion) {
+  if (securityStatus != DeviceSecurityStatus.secure && Config.isTestVersion) {
     final localRepo = getIt.get<LocalRepository>();
     runApp(
       UnsupportedDeviceScreen(
