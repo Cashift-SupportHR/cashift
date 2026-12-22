@@ -1,22 +1,20 @@
 import 'dart:convert';
 import 'dart:io';
-import 'package:device_preview_plus/device_preview_plus.dart' as device_preview;
+
 import 'package:firebase_config/firebase_config.dart';
-import 'package:firebase_core/firebase_core.dart';
-import 'package:firebase_messaging/firebase_messaging.dart';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_local_notifications/flutter_local_notifications.dart';
-import 'package:get/get.dart';
+ import 'package:get/get.dart';
 import 'package:chucker_flutter/chucker_flutter.dart';
+import 'package:shiftapp/config.dart';
 import 'package:shiftapp/data/datasources/remote/base_client.dart';
 import 'package:shiftapp/data/repositories/local/local_repository.dart';
 import 'package:shiftapp/domain/entities/shared/notification_types.dart';
 import 'package:shiftapp/presentation/adminFeatures/di/injector.dart';
-import 'package:shiftapp/presentation/presentationUser/activity_log/pages/activitylog_tabs_page.dart';
-import 'package:shiftapp/presentation/presentationUser/profile/view/bloc/profile_cubit.dart';
+ import 'package:shiftapp/presentation/presentationUser/profile/view/bloc/profile_cubit.dart';
 import 'package:shiftapp/presentation/presentationUser/resources/colors.dart';
 import 'package:shiftapp/presentation/shared/check_face_recognation/cubit/check_face_recognation_cubit.dart';
 import 'package:shiftapp/presentation/shared/components/adminToggle/cubit/admin_toggle_cubit.dart';
@@ -25,11 +23,13 @@ import 'package:sizer/sizer.dart';
 import 'core/services/firebase_notification.dart';
 import 'core/services/material_app_config.dart';
 import 'core/services/routes.dart';
+import 'core/services/security/device_security_service.dart';
+import 'core/services/security/unsupported_device_screen.dart';
 import 'data/datasources/remote/logger/app_loogers.dart';
 import 'data/models/notification_offers/notification_offer_params.dart';
-import 'data/repositories/profile/profile_repository.dart';
+ import 'data/repositories/profile/profile_repository.dart';
+import 'data/repositories/resume/resume_repository.dart';
 import 'data/repositories/user/user_repository.dart';
-import 'package:camera/camera.dart';
 
 class MyHttpOverrides extends HttpOverrides {
   @override
@@ -43,49 +43,55 @@ class MyHttpOverrides extends HttpOverrides {
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-
   await FirebaseBootstrapper.initFirebase(languageCode: '');
   await FirebaseNotifications.firebaseInitNotifications();
   ChuckerFlutter.showOnRelease = true;
   AppLoggers.setupLogger();
+
+  await FirebaseBootstrapper.crashlytics.log('Application started');
+
   await configureDependencies();
-  // Get the available cameras
-  // await availableCameras();
-
-  getIt.registerSingleton(HeaderInterceptor(
+  final headerInterceptor = HeaderInterceptor(
     getIt.get<UserRepository>(),
     getIt.get<LocalRepository>(),
     device: getIt.get(),
     loggerRepository: getIt.get(),
+    authSessionManager: getIt.get(),
     isRequiredAuth: true,
-  ));
-  getIt.registerSingleton(ClientCreator(
-      interceptor: HeaderInterceptor(
-    getIt.get<UserRepository>(),
-    getIt.get<LocalRepository>(),
-    device: getIt.get(),
-    loggerRepository: getIt.get(),
-    isRequiredAuth: true,
-  )).create());
+  );
+  await getIt.registerSingleton(headerInterceptor);
 
-
+  await getIt.registerSingleton(
+    ClientCreator(interceptor: headerInterceptor).create(),
+  );
 
   getIt.registerSingleton(AdminToggleCubit(
-    getIt.get<ProfileRepository>(), getIt.get<UserRepository>(),getIt.get<ProfileRepository>()
+      getIt.get<ProfileRepository>(), getIt.get<UserRepository>(),getIt.get<ProfileRepository>()
   ));
   getIt.registerSingleton(CheckFaceRecogenationCubit(
     getIt.get<ProfileRepository>(), getIt.get<UserRepository>(),
+    getIt.get<ResumeRepository>(),
   ));
 
   HttpOverrides.global = MyHttpOverrides();
 
-  runApp(const RestartWidget(child: MyApp()));
 
+  final securityStatus = await DeviceSecurityService.checkDeviceSecurity();
+  if (securityStatus != DeviceSecurityStatus.secure && !Config.isTestVersion) {
+    final localRepo = getIt.get<LocalRepository>();
+    runApp(
+      UnsupportedDeviceScreen(
+        status: securityStatus,
+        locale: Locale(localRepo.getLocal()),
+      ),
+    );
+  } else {
+    runApp(const RestartWidget(child: MyApp()));
+  }
   // runApp(device_preview.DevicePreview(
   //   enabled: !kReleaseMode,
   //   builder: (context) => const RestartWidget(child: MyApp()), // Wrap your app
   // ));
-  runApp(const RestartWidget(child: MyApp()));
 }
 
 final GlobalKey<NavigatorState> navigatorKey = new GlobalKey<NavigatorState>();
@@ -105,11 +111,11 @@ class MyApp extends StatelessWidget {
     ));
     return BlocProvider(
       create: (c) {
-        return ProfileCubit(getIt.get(), getIt.get(), getIt.get());
+        return ProfileCubit(getIt.get(), getIt.get(), getIt.get(), getIt.get());
       },
       child: Sizer(
         builder: (BuildContext context, Orientation orientation,
-             deviceType) {
+            deviceType) {
           return GetMaterialApp(
             navigatorObservers: [ChuckerFlutter.navigatorObserver],
             theme: MaterialAppConfig().theme,

@@ -23,12 +23,26 @@ import 'package:shiftapp/presentation/presentationUser/common/common_state.dart'
 import 'package:collection/collection.dart';
 
 import '../../../../../data/datasources/local/constants.dart';
+import '../../../../../data/models/account/cashifter_code_dto.dart';
+import '../../../../../data/datasources/remote/unauthorized_exception.dart';
 import '../../../../../data/models/activity_log/index.dart';
 import '../../../../../data/models/overview/index.dart';
 import '../../../../../data/models/user_overview/index.dart';
 import '../../../../../domain/entities/required_tasks/index.dart';
 import '../../../../../domain/usecases/tasks_notifications_usecase.dart';
 import '../../../geofence/geo_task.dart';
+import '../../../locationservice/locationservice.dart';
+import '../../../locationservice/location_required_exception.dart';
+import '../../../locationservice/permission_denied_exception.dart';
+import '../../../locationservice/location_service_disabled_exception.dart';
+import '../../../common/loading_stream_exception.dart';
+import 'package:geolocator/geolocator.dart' as geolocator;
+import '../../../logistics_request/data/repositories/logistics_request_repo.dart';
+import '../../../mana_delivery/data/models/delivery_orders_prams.dart';
+import '../../../mana_delivery/data/models/my_order_prams.dart';
+import '../../../mana_delivery/data/repositories/mana_delivery_repo.dart';
+import '../../../mana_delivery/domain/entities/index.dart';
+import 'package:location/location.dart' show LocationData;
 import 'overview_bloc.dart';
 import 'overview_state.dart';
 
@@ -42,14 +56,17 @@ class OverviewCubit extends BaseCubit {
   final ProfileRepository _profileRepository;
   final RequiredTasksUseCase _requiredTasksUseCase;
   final ProfileRepository profileRepository;
-
+  final LogisticsRequestRepository logisticsRequestRepository;
+  final ManaDeliverRepository manaDeliverRepository;
   OverviewCubit(
     this._offersRepository,
     this._userRepository,
+    this.logisticsRequestRepository,
     this._activityLogRepository,
     this._profileRepository,
     this._requiredTasksUseCase,
     this.profileRepository,
+    this.manaDeliverRepository,
   );
 
   List<JobOfferDto> allOffers = <JobOfferDto>[];
@@ -65,7 +82,11 @@ class OverviewCubit extends BaseCubit {
   StreamState<List<InAppRequiredTask>> inAppNotificationStream =
       StreamStateInitial();
   StreamState<List<JobOfferSlider>> jobOffersSliders = StreamStateInitial();
-
+  StreamState<List<DeliveryOrderEntity>> deliverOrders = StreamStateInitial();
+  StreamState<CashifterCodeDto> cashifterCodeStream = StreamStateInitial();
+  StreamState<MyOrderEntity> myOrderEntityStream = StreamStateInitial();
+  LocationData? userLocation;
+  //fetchCashifterCode
   clearData() {
     appliedOffers.setData(null);
     jobOffers.setData(null);
@@ -85,8 +106,9 @@ class OverviewCubit extends BaseCubit {
 
   _fetchCurrentShiftFromTasks(List<InAppRequiredTask> tasks) async {
     try {
-      final task =
-          tasks.firstWhereOrNull((element) => element.requiredStartShift());
+      final task = tasks.firstWhereOrNull(
+        (element) => element.requiredStartShift(),
+      );
       if (task?.toAppliedOffer() != null) {
         currentShiftState.setData(task!.toAppliedOffer()!);
       } else {
@@ -114,7 +136,8 @@ class OverviewCubit extends BaseCubit {
       jobOffers.setData(response);
       allOffers = response;
       print(
-          'fetchOpportunities ${jobOffers.stream.length} , ${response.length}');
+        'fetchOpportunities ${jobOffers.stream.length} , ${response.length}',
+      );
     } catch (e) {
       jobOffers.setError(e);
       checkErrorType(e);
@@ -163,13 +186,106 @@ class OverviewCubit extends BaseCubit {
     try {
       final response = await _offersRepository.fetchJobOffersSliders();
       jobOffersSliders.setData(
-          response.payload?.map((e) => JobOfferSlider.fromDto(e)).toList() ??
-              []);
+        response.payload?.map((e) => JobOfferSlider.fromDto(e)).toList() ?? [],
+      );
     } catch (e) {
       jobOffersSliders.setError(e);
       checkErrorType(e);
     }
     return jobOffersSliders;
+  }
+
+  fetchDeliverOrders(DeliveryOrdersPrams deliveryOrdersPrams) async {
+    print('fetchJobOffersSliders');
+    try {
+      final response = await manaDeliverRepository.fetchDeliveryOrders(
+        deliveryOrdersPrams,
+      );
+      deliverOrders.setData(response);
+    } catch (e) {
+      deliverOrders.setError(e);
+      checkErrorType(e);
+    }
+    return deliverOrders;
+  }
+
+  Future<void> _fetchDeliveryOrdersWithLocation() async {
+    try {
+      print('_fetchDeliveryOrdersWithLocation: starting');
+      // First, just check if permission is already granted (no dialog)
+      final isGranted = await LocationService.isPermissionGranted();
+      print('_fetchDeliveryOrdersWithLocation: isGranted=$isGranted');
+
+      if (!isGranted) {
+        // Permission not granted - set error to show the location widget
+        // Don't request permission automatically - user will tap retry button
+        print(
+          '_fetchDeliveryOrdersWithLocation: permission not granted, showing widget',
+        );
+        deliverOrders.setError(LocationRequiredException());
+        return;
+      }
+
+      // Permission is granted, get location
+      final position = await LocationService.determinePosition(Get.context!);
+      userLocation = position;
+      fetchDeliverOrders(
+        DeliveryOrdersPrams(lat: position.latitude, lng: position.longitude),
+      );
+    } catch (e) {
+      print(
+        '_fetchDeliveryOrdersWithLocation: caught error: $e (${e.runtimeType})',
+      );
+      if (e is LocationPermissionDeniedException ||
+          e is geolocator.LocationServiceDisabledException ||
+          e is AppLocationServiceDisabledException) {
+        deliverOrders.setError(LocationRequiredException());
+      } else {
+        deliverOrders.setError(e);
+      }
+    }
+  }
+
+  /// Called when user taps retry button - this will show permission dialog
+  void retryFetchDeliveryOrders() async {
+    // Set loading state first
+    deliverOrders.setError(LoadingStreamException());
+
+    try {
+      // Request permission with dialog
+      final hasPermission = await LocationService.requestLocationPermission(
+        Get.context!,
+      );
+      if (hasPermission) {
+        _fetchDeliveryOrdersWithLocation();
+      } else {
+        deliverOrders.setError(LocationRequiredException());
+      }
+    } catch (e) {
+      deliverOrders.setError(LocationRequiredException());
+    }
+  }
+
+  fetchCashifterCode() async {
+
+    try {
+      final response = await _profileRepository.fetchCashifterCode();
+      cashifterCodeStream.setData(response);
+    } catch (e) {
+      cashifterCodeStream.setError(e);
+      checkErrorType(e);
+    }
+    return cashifterCodeStream;
+  }
+  fetchMyOrder( ) async {
+    try {
+      final response = await manaDeliverRepository.fetchMyOrders(MyOrderPrams(key: 'notcomplete') );
+      myOrderEntityStream.setData(response);
+    } catch (e) {
+      myOrderEntityStream.setError(e);
+      checkErrorType(e);
+    }
+    return myOrderEntityStream;
   }
 
   addFreeLanceOffer(int id) async {
@@ -209,7 +325,7 @@ class OverviewCubit extends BaseCubit {
     try {
       final response = await _offersRepository.fetchStartSoonShift();
       return response.payload?.builder();
-//      final response = await _offersRepository.fetchAppliedOpportunities(1);
+      //      final response = await _offersRepository.fetchAppliedOpportunities(1);
       //  return response?.first.builder();
     } catch (e) {
       return null;
@@ -219,8 +335,15 @@ class OverviewCubit extends BaseCubit {
   checkErrorType(e) {
     if (e is DioError) {
       print(
-          'checkErrorType is time error ${e.type == DioExceptionType.connectionTimeout} ');
-      if (e.error is SocketException ||
+        'checkErrorType is time error ${e.type == DioExceptionType.connectionTimeout} ',
+      );
+      print(
+        'checkErrorType is UnAuthorizedException ${e.error is UnAuthorizedException} ',
+      );
+      if(e.error is UnAuthorizedException){
+        emit(ErrorState(UnAuthorizedException()));
+      }
+      else if (e.error is SocketException ||
           e.error is WebSocketException ||
           e.error is HandshakeException ||
           e.type == DioExceptionType.connectionTimeout ||
@@ -235,11 +358,14 @@ class OverviewCubit extends BaseCubit {
   }
 
   List<JobOfferDto> filterJobsOffers(
-      DateTime dateTime, List<JobOfferDto> list) {
-    final filterItems = list.where((element) {
-      final sameDate = element.workingDateTime().isSameDate(dateTime);
-      return sameDate;
-    }).toList();
+    DateTime dateTime,
+    List<JobOfferDto> list,
+  ) {
+    final filterItems =
+        list.where((element) {
+          final sameDate = element.workingDateTime().isSameDate(dateTime);
+          return sameDate;
+        }).toList();
     return filterItems;
   }
 
@@ -274,8 +400,10 @@ class OverviewCubit extends BaseCubit {
   }
 
   void filterFavorites(DateTime dateTime) {
-    final favoritesFilterItems =
-        filterJobsOffers(dateTime, jobFavoritesOffersList);
+    final favoritesFilterItems = filterJobsOffers(
+      dateTime,
+      jobFavoritesOffersList,
+    );
     if (favoritesFilterItems.isNotEmpty) {
       jobFavoritesOffers.setData(favoritesFilterItems);
     } else {
@@ -298,7 +426,7 @@ class OverviewCubit extends BaseCubit {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     final isFirst =
         prefs.getBool(LocalConstants.FirstOpenDialogPermissionGeofencing) ??
-            false;
+        false;
     setFirstOpenDialogPermissionGeofencing();
     return isFirst;
   }
@@ -308,8 +436,6 @@ class OverviewCubit extends BaseCubit {
     return data.payload;
   }
 
-
-
   void loadInitialData() async {
     emit(LoadingState());
     try {
@@ -317,33 +443,43 @@ class OverviewCubit extends BaseCubit {
         final appFeatures = await _profileRepository.getAccountServices();
         final haveAdminFeatures = appFeatures.adminEnable == true;
 
-        emit(OverviewPostLoginState(
-          jobOffers,
-          vipOffers: jobVipOffers,
-          favoritesOffers: jobFavoritesOffers,
-          currentShift: currentShiftState,
-          specialOffers: specialOffers,
-          workingHours: appliedOffers,
-          haveAdminPrivilege: haveAdminFeatures,
-          inAppNotificationStream: inAppNotificationStream,
-          /*workingHours: appliedOffers*/
-          jobOffersSliders: jobOffersSliders,
-        ));
+        emit(
+          OverviewPostLoginState(
+            jobOffers,
+            vipOffers: jobVipOffers,
+            favoritesOffers: jobFavoritesOffers,
+            currentShift: currentShiftState,
+            specialOffers: specialOffers,
+            workingHours: appliedOffers,
+            haveAdminPrivilege: haveAdminFeatures,
+            inAppNotificationStream: inAppNotificationStream,
+            /*workingHours: appliedOffers*/
+            jobOffersSliders: jobOffersSliders,
+            cashifterCodeStream: cashifterCodeStream,
+            deliveryOrdersStream: deliverOrders,
+            myOrderEntityStream: myOrderEntityStream,
+          ),
+        );
         clearData();
-        Future.wait<dynamic>(
-            [fetchAppliedOpportunities(), fetchOpportunities()]);
+        Future.wait<dynamic>([
+          fetchAppliedOpportunities(),
+          fetchOpportunities(),
+        ]);
 
         final tasks = await fetchInAppNotification();
         final startSoonShift = tasks.firstWhereOrNull(
-            (element) => element.requiredConfirmStartSoonShift());
-        final requiredTasks =
-            tasks.where((element) => element.isRequired == true);
+          (element) => element.requiredConfirmStartSoonShift(),
+        );
+        final requiredTasks = tasks.where(
+          (element) => element.isRequired == true,
+        );
         final tasksTypes = requiredTasks.map((e) => e.type.toString()).toList();
         requiredTasks.forEach((element) {
           print('requiredTasksJSON ${element.toJson()}');
         });
-        final employeeAttendanceTime = tasks
-            .firstWhereOrNull((element) => element.employeeAttendanceTime());
+        final employeeAttendanceTime = tasks.firstWhereOrNull(
+          (element) => element.employeeAttendanceTime(),
+        );
 
         if (tasksTypes.contains(RequiredTasksTypes.dtaAttendance)) {
           emit(RequiredRegisterAttendanceState());
@@ -354,8 +490,9 @@ class OverviewCubit extends BaseCubit {
         if (employeeAttendanceTime != null) {
           print('RequiredTasksTypes.employeeAttendanceTime');
           bool isFirst = await getFirstOpenDialogPermissionGeofencing();
-          TimeAutoAttendanceDto geoTask =
-              TimeAutoAttendanceDto.fromJson(employeeAttendanceTime.objects);
+          TimeAutoAttendanceDto geoTask = TimeAutoAttendanceDto.fromJson(
+            employeeAttendanceTime.objects,
+          );
           emit(EmployeeAttendanceTimeState(geoTask, isFirst));
         }
 
@@ -366,32 +503,43 @@ class OverviewCubit extends BaseCubit {
           bool isFirst = dislcouserOpened;
 
           final projectInfoJson = requiredTasks.firstWhere(
-              (element) => element.type == RequiredTasksTypes.autoAttendance);
-          GeoTask geoTask =
-              GeoTask.fromJson(projectInfoJson.objects, job: GeoJob.DTA);
+            (element) => element.type == RequiredTasksTypes.autoAttendance,
+          );
+          GeoTask geoTask = GeoTask.fromJson(
+            projectInfoJson.objects,
+            job: GeoJob.DTA,
+          );
           emit(RequiredAutoAttendanceState(geoTask, isFirst));
         }
         if (startSoonShift?.toAppliedOffer() != null) {
-          emit(StartSoonShiftListener(
-              appliedOffer: startSoonShift!.toAppliedOffer()!));
+          emit(
+            StartSoonShiftListener(
+              appliedOffer: startSoonShift!.toAppliedOffer()!,
+            ),
+          );
         }
         if (tasksTypes.contains(RequiredTasksTypes.clearanceCertificate)) {
-          final task = requiredTasks.firstWhere((element) =>
-              element.type == RequiredTasksTypes.clearanceCertificate);
+          final task = requiredTasks.firstWhere(
+            (element) =>
+                element.type == RequiredTasksTypes.clearanceCertificate,
+          );
           DisclosureRequiredTaskDto requiredTaskDto =
               DisclosureRequiredTaskDto.fromJson(task.objects);
           emit(DisclosureRequiredTaskState(disclosureTaskDto: requiredTaskDto));
         }
         if (tasksTypes.contains(RequiredTasksTypes.confirmOrApologize)) {
-          final task = requiredTasks.firstWhere((element) =>
-              element.type == RequiredTasksTypes.confirmOrApologize);
-          ConfirmAttendance confirmAttendance =
-              ConfirmAttendance.fromJson(task.objects);
+          final task = requiredTasks.firstWhere(
+            (element) => element.type == RequiredTasksTypes.confirmOrApologize,
+          );
+          ConfirmAttendance confirmAttendance = ConfirmAttendance.fromJson(
+            task.objects,
+          );
           emit(ConfirmAttendanceState(confirmAttendance: confirmAttendance));
         }
 
-        InAppRequiredTask? dynamicForm = requiredTasks
-            .firstWhereOrNull((element) => element.isDynamicForm == true);
+        InAppRequiredTask? dynamicForm = requiredTasks.firstWhereOrNull(
+          (element) => element.isDynamicForm == true,
+        );
         if (dynamicForm != null && dynamicForm.isDynamicForm == true) {
           emit(DynamicFormState(inAppRequiredTask: dynamicForm));
         }
@@ -399,12 +547,15 @@ class OverviewCubit extends BaseCubit {
         fetchSpecialOpportunities();
         fetchVipOpportunities();
         fetchFavoritesOpportunities();
-
+        fetchCashifterCode();
+        fetchMyOrder();
+        _fetchDeliveryOrdersWithLocation();
       } else {
         await fetchJobOffersSliders();
         await fetchOpportunitiesUnAuth();
-        emit(OverviewPreLoginState(jobOffers,
-            jobOffersSliders: jobOffersSliders));
+        emit(
+          OverviewPreLoginState(jobOffers, jobOffersSliders: jobOffersSliders),
+        );
       }
     } catch (e) {
       print('ErrorState OVERVIEW ${e}');
@@ -414,11 +565,21 @@ class OverviewCubit extends BaseCubit {
 
   void confirmActivity(ConfirmActivityParams params) {
     executeEmitterListener(
-        () => _activityLogRepository.confirmActivity(params));
+      () => _activityLogRepository.confirmActivity(params),
+    );
   }
 
   void applyJobNow(int id) {
     executeEmitterListener(() => _offersRepository.addFreeLanceOffer(id));
+  }
+
+  Future<void> canSubmitLogistics() async {
+    try {
+      await logisticsRequestRepository.CanSubmitLogistics();
+      emit(CanSubmitLogistics());
+    } catch (e) {
+      emit(FailureStateListener(e));
+    }
   }
 
   void requestEvent(OverviewEvents event) {

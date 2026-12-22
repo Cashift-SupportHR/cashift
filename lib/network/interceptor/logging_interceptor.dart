@@ -7,6 +7,9 @@ class LoggingInterceptor extends Interceptor {
   void onRequest(RequestOptions options, RequestInterceptorHandler handler) {
     final curlCommand = _buildCurlCommand(options);
     print('📤 CURL:\n$curlCommand : CurlLogger');
+    print('📤 CURL:\n$curlCommand : CurlLogger');
+    print('Body: ${options.data}');
+    print('Header: ${options.headers}');
     handler.next(options);
   }
 
@@ -20,6 +23,7 @@ class LoggingInterceptor extends Interceptor {
   @override
   void onError(DioException err, ErrorInterceptorHandler handler) {
     print('❌ ERROR [${err.response?.statusCode}] => ${err.requestOptions.uri}');
+    print('❌ ERROR Response: ${err.response?.data}');
     print('💥 Message: ${err.message}');
     if (err.response?.data != null) {
       print('📦 Error Body: ${err.response?.data}');

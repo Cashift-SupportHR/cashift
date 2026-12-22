@@ -14,6 +14,7 @@ import '../../../components/material_text.dart';
 import '../../../components/material_text_field.dart';
 import '../../../components/outlint_button.dart';
 import '../../../components/password_field_widget.dart';
+import '../../../components/request_services_card.dart';
 import 'package:shiftapp/main_index.dart';
 
 class LoginScreen extends BaseWidget {
@@ -46,7 +47,7 @@ class LoginScreen extends BaseWidget {
       // passwordController.text = '123456';
       phone = '0582708625';
       phoneController.text = '0582708625';
-      passwordController.text = 'Asdf@123';
+      passwordController.text = 'Asdf@zxc9';
       // phone = '506666666';
       // phoneController.text = '506666666';
       // passwordController.text = 'Asdf@123';
@@ -143,7 +144,13 @@ class LoginScreen extends BaseWidget {
                   child: Text(
                     strings.dont_have_acount,
                     style: kTextRegular.copyWith(color: kPrimary,fontSize: 13),
-                  ))
+                  )),
+              const SizedBox(height: 16),
+              RequestServicesCard(
+                title: strings.request_our_services,
+                subtitle: strings.request_our_services_for_companies,
+              ),
+              const SizedBox(height: 24),
 
             ],
           ),

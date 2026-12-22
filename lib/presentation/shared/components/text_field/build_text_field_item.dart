@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
+import '../../../../utils/app_utils.dart';
 import '../../../../utils/validate.dart';
 import '../../../presentationUser/resources/colors.dart';
 import '../../../presentationUser/resources/constants.dart';
@@ -138,6 +140,16 @@ class BuildTextFieldItem extends BaseStatelessWidget {
               onTap: onTap,
               readOnly: (onTap != null ? true : readOnly),
               controller: controller,
+              inputFormatters: [
+                TextInputFormatter.withFunction((oldValue, newValue) {
+                  final converted = AppUtils.replaceArabicNumber(newValue.text);
+                  if (converted == newValue.text) return newValue;
+                  return newValue.copyWith(
+                    text: converted,
+                    selection: TextSelection.collapsed(offset: converted.length),
+                  );
+                }),
+              ],
               onChanged: onChanged,
               validator: isValidator! ?  (validator ?? (value)=> Validate.validateRequired(value, strings.this_field_is_required)) : null,
               endIcon: showCustomEndIcon! ? _CustomEndIcon(
@@ -170,9 +182,13 @@ class _CustomEndIcon extends StatelessWidget {
       padding: const EdgeInsets.all(6),
       margin: const EdgeInsetsDirectional.only(start: 10, bottom: 2),
       width: 50,
-      child: InkWell(
-        onTap: onTap,
-        child: kLoadSvgInCirclePath(icon, height: size ?? 34, width: size ?? 34),
+      height: 50,
+      child: Padding(
+        padding: const EdgeInsets.all(5.0),
+        child: InkWell(
+          onTap: onTap,
+          child: kLoadSvgInCirclePath(icon, height: size ?? 25, width: size ?? 25),
+        ),
       ),
     );
   }

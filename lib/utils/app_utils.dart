@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:device_info_plus/device_info_plus.dart';
 import 'package:dio/dio.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
@@ -9,8 +10,10 @@ import 'package:image_picker/image_picker.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:shiftapp/config.dart';
 import 'package:shiftapp/extensions/extensions.dart';
+import 'package:shiftapp/presentation/presentationUser/resources/colors.dart';
 import 'package:store_redirect/store_redirect.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:share_plus/share_plus.dart';
 import '../domain/entities/shared/date_formatter.dart';
 import '../presentation/shared/components/datepicker/package_info.dart';
 
@@ -101,6 +104,33 @@ class AppUtils {
     }
   }
 
+  static Future<void> launchEmail({required String email}) async {
+    await launchExternalUrl(Uri(scheme: 'mailto', path: email));
+  }
+
+  static Future<void> copyToClipboard(
+    BuildContext context,
+    String value,
+  ) async {
+    await Clipboard.setData(ClipboardData(text: value));
+    if (!context.mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(context.getStrings().contact_us_copied),
+        backgroundColor: kPrimary,
+        duration: const Duration(seconds: 2),
+      ),
+    );
+  }
+
+  static Future<void> launchExternalUrl(Uri uri) async {
+    try {
+      await launchUrl(uri, mode: LaunchMode.externalApplication);
+    } catch (e) {
+      debugPrint('AppUtils.launchExternalUrl failed for $uri: $e');
+    }
+  }
+
   static bool isNetworkError(e) {
     if (e is DioError) {
       if (e.error is SocketException ||
@@ -179,12 +209,37 @@ class AppUtils {
   }
 
 
+  static Future<bool> requestMediaAccessPermission({bool forImages = true}) async {
+    if (Platform.isAndroid) {
+      final androidInfo = await DeviceInfoPlugin().androidInfo;
+      final sdkInt = androidInfo.version.sdkInt;
 
+      if (sdkInt >= 33) {
+        // Android 13+ (API 33+)
+        if (!forImages) {
+          // SAF handles non-media files without storage permission on 33+
+          return true;
+        }
+        final imagesStatus = await Permission.photos.request();
+        return imagesStatus.isGranted;
+      } else {
+        // Android 12 and below
+        final storageStatus = await Permission.storage.request();
+        return storageStatus.isGranted;
+      }
+    } else {
+      if (!forImages) {
+        return true;
+      }
+      final status = await Permission.photos.request();
+      return status.isGranted;
+    }
+  }
  static Future<XFile?> pickPDF() async {
     // طلب إذن التخزين
-    var status = await Permission.storage.request();
+    var status = await requestMediaAccessPermission(forImages: false);
     XFile? file;
-    if (status.isGranted) {
+    if (status) {
       FilePickerResult? result = await FilePicker.platform.pickFiles(
         type: FileType.custom,
         allowedExtensions: ['pdf'],
@@ -274,6 +329,19 @@ class AppUtils {
         onConfirm(value);
       }
     });
+  }
+
+  static Future<void> shareText(BuildContext context, String text,
+      {String? subject, String? title}) async {
+    if (text.trim().isEmpty) return;
+    final box = context.findRenderObject() as RenderBox?;
+    final params = ShareParams(
+      text: text,
+      subject: subject,
+      title: title,
+      sharePositionOrigin: box != null ? box.localToGlobal(Offset.zero) & box.size : null,
+    );
+    await SharePlus.instance.share(params);
   }
 }
 

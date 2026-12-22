@@ -62,7 +62,8 @@ import 'app_localizations_en.dart';
 /// be consistent with the languages listed in the AppLocalizations.supportedLocales
 /// property.
 abstract class AppLocalizations {
-  AppLocalizations(String locale) : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+  AppLocalizations(String locale)
+    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
 
   final String localeName;
 
@@ -70,7 +71,8 @@ abstract class AppLocalizations {
     return Localizations.of<AppLocalizations>(context, AppLocalizations);
   }
 
-  static const LocalizationsDelegate<AppLocalizations> delegate = _AppLocalizationsDelegate();
+  static const LocalizationsDelegate<AppLocalizations> delegate =
+      _AppLocalizationsDelegate();
 
   /// A list of this localizations delegate along with the default localizations
   /// delegates.
@@ -82,17 +84,18 @@ abstract class AppLocalizations {
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
   /// of delegates is preferred or required.
-  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates = <LocalizationsDelegate<dynamic>>[
-    delegate,
-    GlobalMaterialLocalizations.delegate,
-    GlobalCupertinoLocalizations.delegate,
-    GlobalWidgetsLocalizations.delegate,
-  ];
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
+      <LocalizationsDelegate<dynamic>>[
+        delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+      ];
 
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[
     Locale('ar'),
-    Locale('en')
+    Locale('en'),
   ];
 
   /// No description provided for @select_language_title.
@@ -2139,7 +2142,11 @@ abstract class AppLocalizations {
   ///
   /// In ar, this message translates to:
   /// **'سيتم تحويل مبلغ {quantity}  ر.س من حسابك بشركة {companyName} عن طريق  {withdrawMethod}'**
-  String transfer_confirm_message(String companyName, String quantity, String withdrawMethod);
+  String transfer_confirm_message(
+    String companyName,
+    String quantity,
+    String withdrawMethod,
+  );
 
   /// No description provided for @further_information.
   ///
@@ -5765,6 +5772,12 @@ abstract class AppLocalizations {
   /// **'اوافق علي جميع الشروط والأحكام'**
   String get terms_and_conditions_message;
 
+  /// No description provided for @terms_and_conditions_accept.
+  ///
+  /// In ar, this message translates to:
+  /// **'من فضلك وافق علي جميع الشروط والأحكام'**
+  String get terms_and_conditions_accept;
+
   /// No description provided for @installment_postponement_desc.
   ///
   /// In ar, this message translates to:
@@ -8741,6 +8754,48 @@ abstract class AppLocalizations {
   /// **'إعادة تحميل'**
   String get reload;
 
+  /// No description provided for @terms_and_conditions.
+  ///
+  /// In ar, this message translates to:
+  /// **'الشروط والأحكام'**
+  String get terms_and_conditions;
+
+  /// No description provided for @location_data.
+  ///
+  /// In ar, this message translates to:
+  /// **'بيانات الموقع'**
+  String get location_data;
+
+  /// No description provided for @license_data.
+  ///
+  /// In ar, this message translates to:
+  /// **'بيانات الرخصة'**
+  String get license_data;
+
+  /// No description provided for @housing_location.
+  ///
+  /// In ar, this message translates to:
+  /// **'موقع سكنك'**
+  String get housing_location;
+
+  /// No description provided for @select_housing_location.
+  ///
+  /// In ar, this message translates to:
+  /// **'حدد موقع سكنك'**
+  String get select_housing_location;
+
+  /// No description provided for @housing_location_data.
+  ///
+  /// In ar, this message translates to:
+  /// **'بيانات موقع السكن'**
+  String get housing_location_data;
+
+  /// No description provided for @favorite_housing_locations.
+  ///
+  /// In ar, this message translates to:
+  /// **'حدد الأحياء المفضلة'**
+  String get favorite_housing_locations;
+
   /// No description provided for @violations_of_operation.
   ///
   /// In ar, this message translates to:
@@ -8752,9 +8807,556 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'مخالفات المصانع'**
   String get violations_of_factory;
+
+  /// No description provided for @private.
+  ///
+  /// In ar, this message translates to:
+  /// **'حصريا'**
+  String get private;
+
+  /// No description provided for @receive_from.
+  ///
+  /// In ar, this message translates to:
+  /// **'استلام من'**
+  String get receive_from;
+
+  /// No description provided for @warehouse.
+  ///
+  /// In ar, this message translates to:
+  /// **'المستودع'**
+  String get warehouse;
+
+  /// No description provided for @customer.
+  ///
+  /// In ar, this message translates to:
+  /// **'العميل'**
+  String get customer;
+
+  /// No description provided for @delivery_order_for_company.
+  ///
+  /// In ar, this message translates to:
+  /// **'توصيل طلب - شركة مانا'**
+  String get delivery_order_for_company;
+
+  /// No description provided for @expected_arrival_time.
+  ///
+  /// In ar, this message translates to:
+  /// **'الوقت المتوقع للوصول'**
+  String get expected_arrival_time;
+
+  /// No description provided for @deliver_to.
+  ///
+  /// In ar, this message translates to:
+  /// **'تسليم الي'**
+  String get deliver_to;
+
+  /// No description provided for @job_path.
+  ///
+  /// In ar, this message translates to:
+  /// **'مسار العمل'**
+  String get job_path;
+
+  /// No description provided for @go_to_customer.
+  ///
+  /// In ar, this message translates to:
+  /// **'التوجه للعميل'**
+  String get go_to_customer;
+
+  /// No description provided for @receive_code.
+  ///
+  /// In ar, this message translates to:
+  /// **'كود الاستلام'**
+  String get receive_code;
+
+  /// No description provided for @nearest_warehouse.
+  ///
+  /// In ar, this message translates to:
+  /// **'أقرب مستودع'**
+  String get nearest_warehouse;
+
+  /// No description provided for @basic_service_fee.
+  ///
+  /// In ar, this message translates to:
+  /// **'سعر الخدمة الأساسي'**
+  String get basic_service_fee;
+
+  /// No description provided for @floor_price.
+  ///
+  /// In ar, this message translates to:
+  /// **'سعر الطابق'**
+  String get floor_price;
+
+  /// No description provided for @final_price.
+  ///
+  /// In ar, this message translates to:
+  /// **'السعر النهائي'**
+  String get final_price;
+
+  /// No description provided for @receive_from_warehouse.
+  ///
+  /// In ar, this message translates to:
+  /// **'بدأ الاستلام من المستودع'**
+  String get receive_from_warehouse;
+
+  /// No description provided for @details_order.
+  ///
+  /// In ar, this message translates to:
+  /// **'تفاصيل الطلب'**
+  String get details_order;
+
+  /// No description provided for @confirm_delivery.
+  ///
+  /// In ar, this message translates to:
+  /// **'تأكيد التسليم'**
+  String get confirm_delivery;
+
+  /// No description provided for @delivery_code_to_customer.
+  ///
+  /// In ar, this message translates to:
+  /// **'كود التسليم الي العميل'**
+  String get delivery_code_to_customer;
+
+  /// No description provided for @details_delivery_code.
+  ///
+  /// In ar, this message translates to:
+  /// **'الرجاء إدخال كود التسليم المرسل لك من العميل بشكل صحيح، لضمان إتمام العملية بنجاح.'**
+  String get details_delivery_code;
+
+  /// No description provided for @receive_code_from_warehouse.
+  ///
+  /// In ar, this message translates to:
+  /// **'كود الاستلام من المستودع'**
+  String get receive_code_from_warehouse;
+
+  /// No description provided for @number_receive_code.
+  ///
+  /// In ar, this message translates to:
+  /// **'رقم الكود الاستلام'**
+  String get number_receive_code;
+
+  /// No description provided for @write_receive_code.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب كود الاستلام'**
+  String get write_receive_code;
+
+  /// No description provided for @distance.
+  ///
+  /// In ar, this message translates to:
+  /// **'مسافة'**
+  String get distance;
+
+  /// No description provided for @km.
+  ///
+  /// In ar, this message translates to:
+  /// **'كم'**
+  String get km;
+
+  /// No description provided for @offer_delivery.
+  ///
+  /// In ar, this message translates to:
+  /// **'فرص التوصيل'**
+  String get offer_delivery;
+
+  /// No description provided for @please_accept_terms.
+  ///
+  /// In ar, this message translates to:
+  /// **'الرجاء قبول جميع الشروط'**
+  String get please_accept_terms;
+
+  /// No description provided for @details_receive_code.
+  ///
+  /// In ar, this message translates to:
+  /// **'الرجاء إدخال كود الاستلام المرسل لك من المستودع بشكل صحيح، لضمان إتمام العملية بنجاح.'**
+  String get details_receive_code;
+
+  /// No description provided for @number_of_nearest_warehouses.
+  ///
+  /// In ar, this message translates to:
+  /// **'  مستودع قريبين لك , حدد أقرب مستودع بينهم : '**
+  String get number_of_nearest_warehouses;
+
+  /// No description provided for @face_image_required_proceed.
+  ///
+  /// In ar, this message translates to:
+  /// **'يجب اضافة بصمة الوجه للمتابعة'**
+  String get face_image_required_proceed;
+
+  /// No description provided for @delivery_code.
+  ///
+  /// In ar, this message translates to:
+  /// **'كود التسليم'**
+  String get delivery_code;
+
+  /// No description provided for @my_order.
+  ///
+  /// In ar, this message translates to:
+  /// **'طلباتي'**
+  String get my_order;
+
+  /// No description provided for @enter_warehouse_code.
+  ///
+  /// In ar, this message translates to:
+  /// **'إدخال كود المستودع'**
+  String get enter_warehouse_code;
+
+  /// No description provided for @accept_delivery_request.
+  ///
+  /// In ar, this message translates to:
+  /// **'قبول طلب التوصيل'**
+  String get accept_delivery_request;
+
+  /// No description provided for @pending_delivery_requests.
+  ///
+  /// In ar, this message translates to:
+  /// **'طلبات في انتظار التوصيل'**
+  String get pending_delivery_requests;
+
+  /// No description provided for @geofence_disclosure_message.
+  ///
+  /// In ar, this message translates to:
+  /// **'يتم فحص موقعك أثناء فترة العمل فقط، من بصمة الحضور حتى بصمة الانصراف، للتحقق من وجودك داخل حدود موقع المشروع. لا يتم إرسال مسار تحركاتك، ويُرسل بلاغ واحد فقط عند الخروج من حدود الموقع.'**
+  String get geofence_disclosure_message;
+
+  /// No description provided for @geofence_notification_title.
+  ///
+  /// In ar, this message translates to:
+  /// **'مراقبة موقع العمل'**
+  String get geofence_notification_title;
+
+  /// No description provided for @geofence_notification_text.
+  ///
+  /// In ar, this message translates to:
+  /// **'يتم فحص موقعك أثناء الوردية فقط'**
+  String get geofence_notification_text;
+
+  /// No description provided for @device_not_supported_title.
+  ///
+  /// In ar, this message translates to:
+  /// **'الجهاز غير مدعوم'**
+  String get device_not_supported_title;
+
+  /// No description provided for @device_not_supported_message.
+  ///
+  /// In ar, this message translates to:
+  /// **'لحمايتك وأمان بياناتك، لا يمكن تشغيل التطبيق على هذا الجهاز.'**
+  String get device_not_supported_message;
+
+  /// No description provided for @developer_mode_enabled_title.
+  ///
+  /// In ar, this message translates to:
+  /// **'وضع المطور مُفعّل'**
+  String get developer_mode_enabled_title;
+
+  /// No description provided for @developer_mode_enabled_message.
+  ///
+  /// In ar, this message translates to:
+  /// **'لحمايتك وأمان بياناتك، يرجى إيقاف خيارات المطور (Developer Options) من إعدادات الجهاز ثم إعادة فتح التطبيق.'**
+  String get developer_mode_enabled_message;
+
+  /// No description provided for @profile_account_section.
+  ///
+  /// In ar, this message translates to:
+  /// **'حسابي والبيانات'**
+  String get profile_account_section;
+
+  /// No description provided for @contact_us_section.
+  ///
+  /// In ar, this message translates to:
+  /// **'تواصل معنا والدعم'**
+  String get contact_us_section;
+
+  /// No description provided for @whatsapp.
+  ///
+  /// In ar, this message translates to:
+  /// **'واتساب'**
+  String get whatsapp;
+
+  /// No description provided for @call_us.
+  ///
+  /// In ar, this message translates to:
+  /// **'اتصال'**
+  String get call_us;
+
+  /// No description provided for @website.
+  ///
+  /// In ar, this message translates to:
+  /// **'الموقع الإلكتروني'**
+  String get website;
+
+  /// No description provided for @profile_complete_badge.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحساب مكتمل'**
+  String get profile_complete_badge;
+
+  /// No description provided for @profile_resume_subtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تحديث بياناتك'**
+  String get profile_resume_subtitle;
+
+  /// No description provided for @profile_working_hours_subtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الورديات والدوام'**
+  String get profile_working_hours_subtitle;
+
+  /// No description provided for @profile_requests_subtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'متابعة وتقديم'**
+  String get profile_requests_subtitle;
+
+  /// No description provided for @profile_activity_subtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'السجل الكامل'**
+  String get profile_activity_subtitle;
+
+  /// No description provided for @profile_face_print_subtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'للتحقق عند الحضور والطلبات'**
+  String get profile_face_print_subtitle;
+
+  /// No description provided for @profile_places_subtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'إدارة العناوين والمواقع'**
+  String get profile_places_subtitle;
+
+  /// No description provided for @profile_attachments_subtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الهوية والمستندات'**
+  String get profile_attachments_subtitle;
+
+  /// No description provided for @contact_us_hero_title.
+  ///
+  /// In ar, this message translates to:
+  /// **'نحن هنا لمساعدتك'**
+  String get contact_us_hero_title;
+
+  /// No description provided for @contact_us_hero_subtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'فريق الدعم الفني جاهز للرد على استفساراتك وملاحظاتك'**
+  String get contact_us_hero_subtitle;
+
+  /// No description provided for @contact_us_direct_channels.
+  ///
+  /// In ar, this message translates to:
+  /// **'قنوات التواصل المباشر'**
+  String get contact_us_direct_channels;
+
+  /// No description provided for @contact_us_send_message.
+  ///
+  /// In ar, this message translates to:
+  /// **'أرسل لنا رسالة'**
+  String get contact_us_send_message;
+
+  /// No description provided for @contact_us_topic.
+  ///
+  /// In ar, this message translates to:
+  /// **'نوع الاستفسار'**
+  String get contact_us_topic;
+
+  /// No description provided for @contact_us_topic_hint.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر نوع الاستفسار'**
+  String get contact_us_topic_hint;
+
+  /// No description provided for @contact_us_subject.
+  ///
+  /// In ar, this message translates to:
+  /// **'عنوان الرسالة'**
+  String get contact_us_subject;
+
+  /// No description provided for @contact_us_subject_hint.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب عنواناً مختصراً للموضوع'**
+  String get contact_us_subject_hint;
+
+  /// No description provided for @contact_us_message.
+  ///
+  /// In ar, this message translates to:
+  /// **'تفاصيل الرسالة'**
+  String get contact_us_message;
+
+  /// No description provided for @contact_us_message_hint.
+  ///
+  /// In ar, this message translates to:
+  /// **'اشرح استفسارك أو مشكلتك بالتفصيل...'**
+  String get contact_us_message_hint;
+
+  /// No description provided for @contact_us_copied.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم النسخ إلى الحافظة'**
+  String get contact_us_copied;
+
+  /// No description provided for @contact_us_message_sent.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم إرسال رسالتك بنجاح، سيتواصل معك فريق الدعم قريباً'**
+  String get contact_us_message_sent;
+
+  /// No description provided for @contact_us_more.
+  ///
+  /// In ar, this message translates to:
+  /// **'صفحة التواصل'**
+  String get contact_us_more;
+
+  /// No description provided for @profile_personal_section.
+  ///
+  /// In ar, this message translates to:
+  /// **'البيانات الشخصية'**
+  String get profile_personal_section;
+
+  /// No description provided for @profile_work_section.
+  ///
+  /// In ar, this message translates to:
+  /// **'العمل والنشاط'**
+  String get profile_work_section;
+
+  /// No description provided for @request_our_services.
+  ///
+  /// In ar, this message translates to:
+  /// **'اطلب خدماتنا'**
+  String get request_our_services;
+
+  /// No description provided for @request_our_services_for_companies.
+  ///
+  /// In ar, this message translates to:
+  /// **'اطلب خدمات كاش شفت لشركتك'**
+  String get request_our_services_for_companies;
+
+  /// No description provided for @request_our_services_subtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'أدخل بيانات شركتك وسيتواصل معك فريق الأعمال في أقرب وقت'**
+  String get request_our_services_subtitle;
+
+  /// No description provided for @client_lead_form_title.
+  ///
+  /// In ar, this message translates to:
+  /// **'بيانات طلب الخدمة'**
+  String get client_lead_form_title;
+
+  /// No description provided for @client_lead_company_name.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسم الشركة'**
+  String get client_lead_company_name;
+
+  /// No description provided for @client_lead_company_name_hint.
+  ///
+  /// In ar, this message translates to:
+  /// **'مثال: شركة المثال للتجارة'**
+  String get client_lead_company_name_hint;
+
+  /// No description provided for @client_lead_cr_number.
+  ///
+  /// In ar, this message translates to:
+  /// **'رقم السجل التجاري / الرقم الوطني الموحد'**
+  String get client_lead_cr_number;
+
+  /// No description provided for @client_lead_cr_number_hint.
+  ///
+  /// In ar, this message translates to:
+  /// **'10 أرقام (يبدأ بـ 1 إلى 5 أو 7)'**
+  String get client_lead_cr_number_hint;
+
+  /// No description provided for @client_lead_phone.
+  ///
+  /// In ar, this message translates to:
+  /// **'رقم الجوال'**
+  String get client_lead_phone;
+
+  /// No description provided for @client_lead_phone_hint.
+  ///
+  /// In ar, this message translates to:
+  /// **'05XXXXXXXX'**
+  String get client_lead_phone_hint;
+
+  /// No description provided for @client_lead_business_field.
+  ///
+  /// In ar, this message translates to:
+  /// **'مجال العمل'**
+  String get client_lead_business_field;
+
+  /// No description provided for @client_lead_business_field_hint.
+  ///
+  /// In ar, this message translates to:
+  /// **'مثال: تجزئة، ضيافة، لوجستيات'**
+  String get client_lead_business_field_hint;
+
+  /// No description provided for @client_lead_notes.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملاحظات إضافية (اختياري)'**
+  String get client_lead_notes;
+
+  /// No description provided for @client_lead_notes_hint.
+  ///
+  /// In ar, this message translates to:
+  /// **'مثال: نحتاج 20 موظفاً للموسم...'**
+  String get client_lead_notes_hint;
+
+  /// No description provided for @submit_service_request.
+  ///
+  /// In ar, this message translates to:
+  /// **'إرسال الطلب'**
+  String get submit_service_request;
+
+  /// No description provided for @client_lead_company_name_error.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسم الشركة يجب أن يكون بين 2 و 200 حرف'**
+  String get client_lead_company_name_error;
+
+  /// No description provided for @client_lead_cr_number_error.
+  ///
+  /// In ar, this message translates to:
+  /// **'رقم السجل يجب أن يكون 10 أرقام ويبدأ بـ 1 إلى 5 أو 7 بدون حروف'**
+  String get client_lead_cr_number_error;
+
+  /// No description provided for @client_lead_phone_error.
+  ///
+  /// In ar, this message translates to:
+  /// **'رقم الجوال يجب أن يكون رقم جوال سعودي، مثل 05XXXXXXXX'**
+  String get client_lead_phone_error;
+
+  /// No description provided for @client_lead_business_field_error.
+  ///
+  /// In ar, this message translates to:
+  /// **'مجال العمل يجب أن يكون بين 2 و 150 حرف'**
+  String get client_lead_business_field_error;
+
+  /// No description provided for @client_lead_notes_error.
+  ///
+  /// In ar, this message translates to:
+  /// **'الملاحظات يجب ألا تتجاوز 1000 حرف'**
+  String get client_lead_notes_error;
+
+  /// No description provided for @client_lead_rate_limit_error.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم إرسال طلبات كثيرة، يرجى المحاولة لاحقاً'**
+  String get client_lead_rate_limit_error;
+
+  /// No description provided for @client_lead_fix_errors_message.
+  ///
+  /// In ar, this message translates to:
+  /// **'يرجى تصحيح البيانات الموضحة'**
+  String get client_lead_fix_errors_message;
 }
 
-class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
+class _AppLocalizationsDelegate
+    extends LocalizationsDelegate<AppLocalizations> {
   const _AppLocalizationsDelegate();
 
   @override
@@ -8763,25 +9365,26 @@ class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> 
   }
 
   @override
-  bool isSupported(Locale locale) => <String>['ar', 'en'].contains(locale.languageCode);
+  bool isSupported(Locale locale) =>
+      <String>['ar', 'en'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;
 }
 
 AppLocalizations lookupAppLocalizations(Locale locale) {
-
-
   // Lookup logic when only language code is specified.
   switch (locale.languageCode) {
-    case 'ar': return AppLocalizationsAr();
-    case 'en': return AppLocalizationsEn();
+    case 'ar':
+      return AppLocalizationsAr();
+    case 'en':
+      return AppLocalizationsEn();
   }
 
   throw FlutterError(
     'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
     'an issue with the localizations generation tool. Please file an issue '
     'on GitHub with a reproducible sample app and the gen-l10n configuration '
-    'that was used.'
+    'that was used.',
   );
 }

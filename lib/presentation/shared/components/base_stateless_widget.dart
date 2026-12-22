@@ -13,6 +13,7 @@ import 'package:shiftapp/data/exceptions/app_base_exception.dart';
 import 'package:shiftapp/extensions/extensions.dart';
 import 'package:shiftapp/presentation/presentationUser/joboffers/widgets/job_offers_widget_helper.dart';
 import 'package:shiftapp/presentation/presentationUser/locationservice/locationservice.dart';
+import '../../../core/services/routes.dart';
 import '../../adminFeatures/di/injector.dart';
 import '../../presentationUser/common/common_state.dart';
 import '../check_face_recognation/page/check_face_recognatin_page.dart';
@@ -24,14 +25,16 @@ abstract class BaseStatelessWidget extends StatelessWidget {
   final strings = Get.context!.getStrings();
   final local = Get.locale?.languageCode ?? 'en';
   final publicContext = Get.context!;
-  T inject<T extends Object>(){
-    return  getIt.get<T>();
+
+  T inject<T extends Object>() {
+    return getIt.get<T>();
   }
+
   //static String routeName (){return '';}
 
-  final CustomProgressDialog progress =
-      DialogsManager.createProgress(Get.context!); 
-
+  final CustomProgressDialog progress = DialogsManager.createProgress(
+    Get.context!,
+  );
 
   bool isRtl() => local == 'ar';
 
@@ -99,8 +102,12 @@ abstract class BaseStatelessWidget extends StatelessWidget {
     }
   }
 
-  void showErrorDialog(String error, BuildContext context,{Function() ? onClickOk}) {
-    DialogsManager.showErrorDialog(context, error,onClickOk: onClickOk);
+  void showErrorDialog(
+    String error,
+    BuildContext context, {
+    Function()? onClickOk,
+  }) {
+    DialogsManager.showErrorDialog(context, error, onClickOk: onClickOk);
   }
 
   showSuccessMessage(String message, {Function? onDismiss}) {
@@ -111,11 +118,15 @@ abstract class BaseStatelessWidget extends StatelessWidget {
   }
 
   showSuccessMessageDialog(String message, {Function? onDismiss}) {
-    DialogsManager.showSuccessDialog(Get.context!, message: message, onClickOk: () {
-      print('onClickOkonClickOk');
-      Navigator.pop(Get.context!,);
-      if (onDismiss != null) onDismiss();
-    });
+    DialogsManager.showSuccessDialog(
+      Get.context!,
+      message: message,
+      onClickOk: () {
+        print('onClickOkonClickOk');
+        Navigator.pop(Get.context!);
+        if (onDismiss != null) onDismiss();
+      },
+    );
   }
 
   void requestShare(String url) {
@@ -133,14 +144,17 @@ abstract class BaseStatelessWidget extends StatelessWidget {
 
   void fetchLocation({required Function(LocationData location) onGetLocation}) {
     showProgress();
-    _location(Get.context!).then((value) {
-      dismissProgress();
-      onGetLocation(value);
-    }).onError((error, stackTrace) {
-      handleFetchLocationException(error);
-    }).whenComplete(() {
-      dismissProgress();
-    });
+    _location(Get.context!)
+        .then((value) {
+          dismissProgress();
+          onGetLocation(value);
+        })
+        .onError((error, stackTrace) {
+          handleFetchLocationException(error);
+        })
+        .whenComplete(() {
+          dismissProgress();
+        });
   }
 
   void handleFetchLocationException(e) {
@@ -148,6 +162,7 @@ abstract class BaseStatelessWidget extends StatelessWidget {
   }
 
   bool isShowProgress = false;
+
   showProgress() {
     if (!isShowProgress) {
       progress.show();
@@ -160,10 +175,7 @@ abstract class BaseStatelessWidget extends StatelessWidget {
     isShowProgress = false;
   }
 
-  
-
   void buildListener(BuildContext context, dynamic state) {
-
     if (state is LoadingStateListener) {
       showProgress();
     } else {
@@ -187,32 +199,56 @@ abstract class BaseStatelessWidget extends StatelessWidget {
 
   void onRequestFail(Object error) {}
 
+  void onFailDismissed(ApiException error) {
+    Navigator.pop(Get.context!);
+  }
+
   void onSuccessDataState(data) {}
+
   void onRequestSuccess(String? message) {
-    showSuccessMessage(message ?? '', onDismiss: () {
-      onSuccessDismissed();
-    });
+    showSuccessMessage(
+      message ?? '',
+      onDismiss: () {
+        onSuccessDismissed();
+      },
+    );
   }
 
   void onSuccessDismissed() {}
 
-  void handleApiError(error,
-      {required Function(String message, String code) onHandleMessage}) {
+  void handleApiError(
+    error, {
+    required Function(String message, String code) onHandleMessage,
+  }) {
     final errorApi = Get.context!.handleApiError(exception: error);
     onHandleMessage(errorApi.code, "0");
   }
 
   void handleErrorDialog(error, BuildContext context) {
     DialogsManager.showErrorDialog(
-        context, context.handleApiErrorMessage(exception: error));
+      context, context.handleApiErrorMessage(exception: error),
+      onClickOk: () {
+        if (isRequiredLogin(error)) {
+          Navigator.pushNamed(context, Routes.login);
+        } else{
+          onFailDismissed(context.handleApiError(exception: error));
+        }
+      },
+    );
   }
+
+  bool isRequiredLogin(exception) {
+    return (exception is DioError &&
+        exception.error is UnAuthorizedException) ||
+        exception is UnAuthorizedException;
+  }
+
   Future<bool> checkFaceRecognition(BuildContext context) async {
     bool isCheckFaceRecognition = await CheckFaceRecognitionPage.start(context);
     if (!isCheckFaceRecognition) {
       return false;
-    }else{
+    } else {
       return true;
     }
   }
-
 }
