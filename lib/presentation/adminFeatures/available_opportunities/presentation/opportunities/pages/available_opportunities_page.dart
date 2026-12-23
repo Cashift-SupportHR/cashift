@@ -3,6 +3,7 @@ import 'package:pull_to_refresh_flutter3/pull_to_refresh_flutter3.dart';
 import 'package:shiftapp/presentation/adminFeatures/shared/domain/entities/opportunities/opportunity.dart';
 import 'package:shiftapp/presentation/presentationUser/common/common_state.dart';
 import 'package:shiftapp/presentation/shared/components/base_widget_bloc.dart';
+import 'package:shiftapp/presentation/shared/components/shimmer/overview_shimmer.dart';
 import 'package:shiftapp/presentation/shared/components/helper_widgets.dart';
 
 import '../../../../../presentationUser/advancedFilter/widgets/text_field_search_job.dart';
@@ -41,6 +42,9 @@ class AvailableOpportunitiesListPageV2 extends BaseBlocWidget<InitializedOpportu
    bool detectRequiredTasks() {
      return false;
    }
+
+  @override
+  Widget loadingWidget() => OverviewShimmer();
 
   @override
   onClickReload() {

@@ -32,6 +32,7 @@ import '../../../presentationUser/vehiclesOperation/presentation/pages/view/scre
 import '../../../adminFeatures/vehicles/presentation/vehicleTracking/pages/vehicles_tracking_page.dart';
 import '../../components/camera_streaming/hls_player_widget.dart';
 import '../../components/offline_place_holder/offline_place_holder_widget.dart';
+import '../../components/shimmer/home_shell_shimmer.dart';
 import '/generated/assets.dart';
 import '/presentation/presentationUser/common/common_state.dart';
 import '/presentation/presentationUser/profile/index.dart';
@@ -174,12 +175,12 @@ class _MyHomeScreenState extends BaseState<MyHomeScreen> {
           return adminBottomNavigationWidget();
         }
         if (state is LoadingState) {
-          return LoadingView(color: kBackground);
+          return HomeShellShimmer();
         }
         if (state is OfflineState) {
           return offlineErrorPlaceHolder();
         }
-        return LoadingView(color: kBackground);
+        return HomeShellShimmer();
       },
       listener: (CommonState state) {
         if (state is NewUpdateAvailable    ) {

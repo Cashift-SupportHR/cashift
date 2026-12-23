@@ -9,6 +9,7 @@ import '../../../presentationUser/resources/colors.dart';
 import '../../../presentationUser/resources/constants.dart';
 import '../../components/base_widget_bloc.dart';
 import '../../components/decorations/decorations.dart';
+import '../../components/shimmer/services_shimmer.dart';
 import '../bloc/services_cubit.dart';
 import 'services_screen.dart';
 
@@ -27,6 +28,9 @@ class ServicesPage extends BaseBlocWidget<Initialized, ServicesCubit> {
   bool detectRequiredTasks() {
     return false;
   }
+
+  @override
+  Widget loadingWidget() => ServicesShimmer();
 
   @override
   List<Widget>? appBarActions(BuildContext context) {

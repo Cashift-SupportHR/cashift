@@ -7,6 +7,7 @@ import 'package:shiftapp/presentation/presentationUser/geofence/dialog_backgroun
 import 'package:shiftapp/presentation/presentationUser/resources/colors.dart';
 import 'package:shiftapp/presentation/shared/components/base_widget_bloc.dart';
 import 'package:shiftapp/presentation/shared/components/dialogs_manager.dart';
+import 'package:shiftapp/presentation/shared/components/shimmer/overview_shimmer.dart';
 import 'package:shiftapp/presentation/shared/components/user_notifier_widget.dart';
 
 import '../../../../main_index.dart';
@@ -35,6 +36,9 @@ class OverviewPage extends BaseBlocWidget<OverviewState, OverviewCubit> {
   bool detectRequiredTasks() {
     return false;
   }
+
+  @override
+  Widget loadingWidget() => OverviewShimmer();
 
   @override
   onClickReload() {

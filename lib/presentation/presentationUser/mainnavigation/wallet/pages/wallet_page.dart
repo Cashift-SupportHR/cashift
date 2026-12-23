@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:shiftapp/presentation/shared/components/base_widget_bloc.dart';
+import 'package:shiftapp/presentation/shared/components/shimmer/wallet_shimmer.dart';
 
 import '../../../../../data/exceptions/verification_face_exception.dart';
 import '../../../common/common_state.dart';
@@ -14,6 +15,9 @@ class WalletPage extends BaseBlocWidget<InitializeWalletState, WalletCubit> {
   bool initializeByKoin() {
     return false;
   }
+
+  @override
+  Widget loadingWidget() => WalletShimmer();
 
   @override
   void loadInitialData(BuildContext context) {

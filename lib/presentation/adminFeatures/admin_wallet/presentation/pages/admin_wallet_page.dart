@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:pull_to_refresh_flutter3/pull_to_refresh_flutter3.dart';
 import 'package:shiftapp/presentation/shared/components/base_widget_bloc.dart';
+import 'package:shiftapp/presentation/shared/components/shimmer/wallet_shimmer.dart';
 
 import '../../../../presentationUser/common/common_state.dart';
 import '../../../../shared/components/base/stream_state_widget_v2.dart';
@@ -27,6 +28,9 @@ class AdminWalletPage extends BaseBlocWidget<Initialized<FilterAndTaps>, AdminWa
    bool detectRequiredTasks() {
      return false;
    }
+
+  @override
+  Widget loadingWidget() => WalletShimmer();
 
    AdminWalletPrams? dataChangeFilter;
   final RefreshController _refreshController = RefreshController(initialRefresh: false);

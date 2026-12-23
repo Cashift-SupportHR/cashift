@@ -4,6 +4,7 @@ import 'package:shiftapp/presentation/presentationUser/profile/view/pages/profil
 import 'package:shiftapp/presentation/presentationUser/profile/view/bloc/profile_ui_state.dart';
 import 'package:shiftapp/presentation/shared/components/base_widget_bloc.dart';
 import 'package:shiftapp/presentation/shared/components/dialogs_manager.dart';
+import 'package:shiftapp/presentation/shared/components/shimmer/profile_shimmer.dart';
 
 import '../../../../../main_index.dart';
 import '../bloc/profile_cubit.dart';
@@ -18,6 +19,9 @@ class ProfilePage extends BaseBlocWidget<ProfileInitialize, ProfileCubit> {
   bool detectRequiredTasks() {
     return false;
   }
+
+  @override
+  Widget loadingWidget() => ProfileShimmer();
 
   @override
   Widget buildWidget(BuildContext context, ProfileInitialize state) {
