@@ -7,24 +7,16 @@ import 'package:shiftapp/presentation/shared/components/dialogs_manager.dart';
 
 import '../../../../../main_index.dart';
 import '../bloc/profile_cubit.dart';
-import '../widgets/dropdown_language.dart';
 
 class ProfilePage extends BaseBlocWidget<ProfileInitialize, ProfileCubit> {
-
-
   @override
   void loadInitialData(BuildContext context) {
     bloc.fetchProfileData();
   }
+
   @override
   bool detectRequiredTasks() {
     return false;
-  }
-
-
-  @override
-  String? title(BuildContext context) {
-    return strings.profile;
   }
 
   @override
@@ -40,8 +32,6 @@ class ProfilePage extends BaseBlocWidget<ProfileInitialize, ProfileCubit> {
   logout() {
     DialogsManager.showLogoutDialog(context, onClickOk: () {
       bloc.checkLogout();
-      // Navigator.pushNamedAndRemoveUntil(
-      //     context, MyHomeScreen.routeName, (route) => false);
     });
   }
 
@@ -79,13 +69,6 @@ class ProfilePage extends BaseBlocWidget<ProfileInitialize, ProfileCubit> {
     return super.handleApiErrorPlaceHolder(error, onReload: () {
       bloc.localLogout();
     }, buttonName: strings.logout, height: height);
-  }
-
-  @override
-  List<Widget>? appBarActions(BuildContext context) {
-    return [
-      DropdownLanguage(),
-    ];
   }
 
   @override

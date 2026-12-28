@@ -12,4 +12,7 @@ class LocalConstants {
   static const GeofenceServiceCurrentStatus = "GeofenceServiceCurrentStatus";
   static const GeofenceServiceOldStatus = "GeofenceServiceOldStatus";
   static const FirstOpenDialogPermissionGeofencing = "FirstOpenDialogPermissionGeofencing";
+  static const GeofenceWorkBoundary = "GeofenceWorkBoundary";
+  static const GeofenceIsOutside = "GeofenceIsOutside";
+  static const GeofenceDisclosureShown = "GeofenceDisclosureShown";
 }

@@ -46,6 +46,7 @@ import 'package:shiftapp/presentation/presentationUser/loan_requests/loan_reques
 import 'package:shiftapp/presentation/presentationUser/locationservice/locationservice.dart';
 import 'package:shiftapp/presentation/presentationUser/mana_delivery/presentation/pages/main_mana_deliver_page.dart';
 import 'package:shiftapp/presentation/presentationUser/profile/index.dart';
+import 'package:shiftapp/presentation/presentationUser/profile/contact_us/presentation/pages/contact_us_page.dart';
 import 'package:shiftapp/presentation/presentationUser/rate/pages/rate_page.dart';
 import 'package:shiftapp/presentation/presentationUser/resume/pages/resume_pages.dart';
 import 'package:shiftapp/presentation/presentationUser/salarydefinitionrequest/newrequest/pages/salary_definition_request_page.dart';
@@ -177,6 +178,7 @@ class Routes {
   static const String phoneWalletsPage = '/PhoneWalletsPage';
   static const String home = '/home';
   static const String profileScreen = '/profileScreen';
+  static const String contactUsPage = '/ContactUsPage';
   static const String monthlycopyright = "/monthlycopyright";
   static const String noticeAttendance = '/noticeAttendance';
   static const String currentShift = '/cashiftAttendance';
@@ -372,6 +374,7 @@ class Routes {
     phoneWalletsPage: (context) => PhoneWalletsPage(),
     home: (context) => MyHomeScreen(),
     profileScreen: (context) => ProfilePage(),
+    contactUsPage: (context) => ContactUsPage(),
     monthlycopyright: (context) => CopyRightsPage(),
     noticeAttendance: (context) => AbsenceNoticePage(),
     currentShift: (context) => CurrentShiftPage(),

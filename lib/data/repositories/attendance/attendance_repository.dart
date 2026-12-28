@@ -37,9 +37,10 @@ class AttendanceRepository{
     return projects.payload!;
   }
 
-  Future<String> registerAttendance(AttendanceQuery query) async {
-    final projects = await _api.registerAttendance(query);
-    return projects.message!;
+  /// Returns the full response: `payload` carries the project boundary of
+  /// the open shift after the punch.
+  Future<ApiResponse<dynamic>> registerAttendance(AttendanceQuery query) async {
+    return await _api.registerAttendance(query);
   }
 
   Future<String> startOvertime(AttendanceQuery query) async {

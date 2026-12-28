@@ -23,7 +23,7 @@ class AttendanceApi {
     return await api.fetchCurrentOvertime();
   }
 
-  Future<ApiResponse<String>> registerAttendance(@Body() AttendanceQuery params) async {
+  Future<ApiResponse<dynamic>> registerAttendance(@Body() AttendanceQuery params) async {
     return await api.registerAttendance(params);
   }
 

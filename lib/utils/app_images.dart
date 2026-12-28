@@ -11,4 +11,5 @@ class AppImages {
   static const String confairm = 'images/confairm.svg';
   static const String st = 'images/st.png';
   static const String bgMana = 'images/bg_mana.png';
+  static const String attachmentEmp = 'images/attachment_emp.png';
 }

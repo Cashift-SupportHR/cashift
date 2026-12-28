@@ -263,8 +263,8 @@ Widget kBuildCircleImageCard(
 
 Widget kBuildCircleImageFromFile(File file, {double? size}) {
   return Container(
-    width: 40,
-    height: 40,
+    width: size ?? 40,
+    height: size ?? 40,
     decoration: BoxDecoration(
       shape: BoxShape.circle,
       color: Colors.white,

@@ -22,6 +22,8 @@ import '../../../../../domain/entities/attendancerecoginatin/register_attendance
 import '../../../../../domain/entities/attendancerecoginatin/register_attendance_request_cashift.dart';
 import '../../../../../domain/entities/attendancerecoginatin/register_attendance_request_shift.dart';
 import '../../../../../domain/entities/shared/date_formatter.dart';
+import '../../../geofence/data/models/work_boundary_dto.dart';
+import '../../../locationservice/geofence_monitor.dart';
 import '../../registerfacerecognition/attendance_params.dart';
 
 @Injectable()
@@ -29,9 +31,17 @@ class CashiftAttendanceCubit extends BaseCubit {
   final ProfileRepository repository;
   final JobOffersRepository jobOffersRepository;
   final AttendanceRepository attendanceRepository;
+  final GeofenceMonitor geofenceMonitor;
 
-  CashiftAttendanceCubit(
-      this.repository, this.jobOffersRepository, this.attendanceRepository);
+  CashiftAttendanceCubit(this.repository, this.jobOffersRepository,
+      this.attendanceRepository, this.geofenceMonitor);
+
+  /// The disclosure is shown once, before the first boundary monitoring.
+  bool isRequiredGeofenceDisclosure() =>
+      geofenceMonitor.isMonitoring && !geofenceMonitor.isDisclosureShown();
+
+  Future<void> setGeofenceDisclosureShown() =>
+      geofenceMonitor.setDisclosureShown();
 
   //final StreamStateInitial<RemoteFile> faceStream = StreamStateInitial<RemoteFile>();
   fetchRegisteredFace(bool eligibleToFaceRecognition, bool isFromCash) {
@@ -103,7 +113,12 @@ class CashiftAttendanceCubit extends BaseCubit {
       if (param.isMock == true && shift.allowToTrack() ) {
         uploadFaceRecognition(params.face,qrFile: params.qr?.image);
       }
-      executeEmitterListener(() => jobOffersRepository.startShift(param), showLoading: false);
+      executeListener(() => jobOffersRepository.startShift(param),
+          onSuccess: (response) {
+        emit(SuccessStateListener(data: response.message.toString()));
+        geofenceMonitor
+            .applyBoundary(WorkBoundaryDto.fromPayload(response.payload));
+      }, showLoading: false);
     }
   }
 
@@ -115,8 +130,10 @@ class CashiftAttendanceCubit extends BaseCubit {
         uploadFaceRecognition(param.face,qrFile: param.qr?.image);
       }
 
-      final message = await attendanceRepository.registerAttendance(attendanceQuery);
-      emit(SuccessStateListener(data: message));
+      final response = await attendanceRepository.registerAttendance(attendanceQuery);
+      emit(SuccessStateListener(data: response.message));
+      geofenceMonitor
+          .applyBoundary(WorkBoundaryDto.fromPayload(response.payload));
     } catch (e) {
       emit(FailureStateListener(e));
     }

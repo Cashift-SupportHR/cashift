@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/foundation.dart' show defaultTargetPlatform, TargetPlatform;
 import 'package:geocoding/geocoding.dart'
     show Placemark, placemarkFromCoordinates;
 import 'package:geolocator/geolocator.dart' as geolocator;
@@ -102,6 +103,49 @@ class LocationService {
         distanceFilter: 2, // Update only if the user moves 10 meters
       ),
     );
+  }
+
+  /// Location stream used to watch the project boundary during a shift.
+  /// It keeps running while the app is in the background: on Android through
+  /// the plugin foreground service (a visible notification while the stream
+  /// is active), and on iOS through background location updates.
+  static Stream<Position> startWorkMonitoringStream({
+    required String notificationTitle,
+    required String notificationText,
+  }) {
+    const accuracy = geolocator.LocationAccuracy.high;
+    const distanceFilter = 10;
+    late LocationSettings settings;
+    if (defaultTargetPlatform == TargetPlatform.android) {
+      settings = AndroidSettings(
+        accuracy: accuracy,
+        distanceFilter: distanceFilter,
+        foregroundNotificationConfig: ForegroundNotificationConfig(
+          notificationTitle: notificationTitle,
+          notificationText: notificationText,
+          enableWakeLock: true,
+          setOngoing: true,
+          // Same icon as the app push notifications.
+          notificationIcon:
+              AndroidResource(name: 'ic_cashift', defType: 'drawable'),
+        ),
+      );
+    } else if (defaultTargetPlatform == TargetPlatform.iOS) {
+      settings = AppleSettings(
+        accuracy: accuracy,
+        distanceFilter: distanceFilter,
+        activityType: ActivityType.other,
+        pauseLocationUpdatesAutomatically: false,
+        allowBackgroundLocationUpdates: true,
+        showBackgroundLocationIndicator: true,
+      );
+    } else {
+      settings = const LocationSettings(
+        accuracy: accuracy,
+        distanceFilter: distanceFilter,
+      );
+    }
+    return Geolocator.getPositionStream(locationSettings: settings);
   }
 
   static Future<Stream<LocationData>>

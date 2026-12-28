@@ -50,12 +50,15 @@ import '../../presentation/adminFeatures/vehicles/data/models/vehicle_violation_
 import '../../presentation/adminFeatures/vehicles/domain/entities/vehicle_violation.dart';
 import '../../presentation/presentationUser/AttendanceAndDepartureNotifications/data/models/index.dart';
 import '../../presentation/presentationUser/employeesCertificates/data/models/index.dart';
+import '../../presentation/presentationUser/geofence/data/models/index.dart';
 import '../../presentation/presentationUser/logistics_request/data/models/car_logistics_dto.dart';
 import '../../presentation/presentationUser/logistics_request/data/models/car_terms_and_conditions_dto.dart';
 import '../../presentation/presentationUser/logistics_request/data/models/index.dart';
 import '../../presentation/presentationUser/mana_delivery/data/models/index.dart';
 import '../../presentation/presentationUser/mana_delivery/data/models/my_order_prams.dart';
 import '../../presentation/presentationUser/pledgesAndGeneralization/data/models/pledge_generalization_dto.dart';
+import 'package:shiftapp/presentation/presentationUser/profile/contact_us/data/models/contact_us_params.dart';
+import 'package:shiftapp/presentation/presentationUser/profile/contact_us/data/models/contact_info_dto.dart';
 import '../../presentation/presentationUser/profile/requests/data/models/terms_and_conditions_requests_prams.dart';
 import '../../presentation/presentationUser/profile/requests/data/models/add_request_prams.dart';
 import '../../presentation/presentationUser/profile/requests/data/models/confirm_reques_prams.dart';
@@ -190,8 +193,9 @@ abstract class UserEndpoint {
   @GET('/v1/FreeLanceApplyOpportunities/GetCurrentComplementart')
   Future<ApiResponse<AttendanceShiftDto>> fetchCurrentOvertime();
 
+  /// `payload`: the open shift boundary (see WorkBoundaryDto.fromPayload).
   @POST('/v6/TransactionLogCashift/TransactionLogCashift')
-  Future<ApiResponse<String>> registerAttendance(
+  Future<ApiResponse<dynamic>> registerAttendance(
     @Body() AttendanceQuery params,
   );
 
@@ -347,11 +351,21 @@ abstract class UserEndpoint {
     @Query('statusId') int statusId,
   );
 
+  /// `payload`: the open shift boundary (see WorkBoundaryDto.fromPayload).
   @POST('/v3/FreeLanceApplyOpportunities/StartFreeLanceWork')
-  Future<ApiResponse<String>> startShift(@Body() StartShiftParams shiftParams);
+  Future<ApiResponse<dynamic>> startShift(@Body() StartShiftParams shiftParams);
 
   @POST('/v3/FreeLanceApplyOpportunities/EndFreeLanceWork')
   Future<ApiResponse<String>> finishShift(@Body() EndShiftParams shiftParams);
+
+  /// Geofence
+  @GET('/v1/Geofence/MyWorkBoundary')
+  Future<ApiResponse<WorkBoundaryDto>> fetchMyWorkBoundary();
+
+  @POST('/v1/Geofence/ReportExits')
+  Future<ApiResponse<ReportExitsResultDto>> reportGeofenceExits(
+    @Body() List<GeofenceExitReport> reports,
+  );
 
   @GET(
     '/v4/FreeLanceApplyOpportunities/GetCurrentFreeLanceApplyOpportunitiesForMob',
@@ -988,5 +1002,12 @@ abstract class UserEndpoint {
 
   @GET('/v1/DeliveryOrder/GetMyDeliveryOrders')
   Future<ApiResponse<MyOrderDto>> fetchMyOrders(@Queries() MyOrderPrams params);
+
+  // Contact Us
+  @GET('/v1/ContactInfo/Get')
+  Future<ApiResponse<ContactInfoDto>> fetchContactInfo();
+
+  @POST('/v1/ClientLeads/Submit')
+  Future<ApiResponse> submitContactUs(@Body() ContactUsParams params);
 
 }
