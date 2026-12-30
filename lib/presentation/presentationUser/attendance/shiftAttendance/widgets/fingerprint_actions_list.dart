@@ -18,7 +18,7 @@ class FingerprintActionsList extends BaseStatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisAlignment: MainAxisAlignment.start,
-        children: presentType!
+        children: (presentType ?? [])
             .map((e) => _BuildItem(
                   presentType: e,
                   onTap: () {
