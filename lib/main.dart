@@ -19,6 +19,7 @@ import 'package:shiftapp/presentation/shared/check_face_recognation/cubit/check_
 import 'package:shiftapp/presentation/shared/components/adminToggle/cubit/admin_toggle_cubit.dart';
 import 'package:shiftapp/presentation/shared/components/restart_app_widget.dart';
 import 'package:sizer/sizer.dart';
+import 'core/services/attendance_trace.dart';
 import 'core/services/firebase_notification.dart';
 import 'core/services/material_app_config.dart';
 import 'core/services/routes.dart';
@@ -78,6 +79,9 @@ void main() async {
   ));
 
   HttpOverrides.global = MyHttpOverrides();
+
+  // Sends the attendance errors left by the last run (e.g. a sudden close).
+  await _runStartupStep('attendance trace', AttendanceTrace.init);
 
   runApp(const RestartWidget(child: MyApp()));
 
