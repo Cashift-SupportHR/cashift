@@ -20,7 +20,7 @@ AndroidNotificationChannel? channel;
 FlutterLocalNotificationsPlugin? flutterLocalNotificationsPlugin;
 
 class FirebaseNotifications {
-  static firebaseInitNotifications() async {
+  static Future<void> firebaseInitNotifications() async {
     // Set the background messaging handler early on, as a named top-level function
     FirebaseMessaging.onBackgroundMessage(
       FirebaseNotifications.firebaseMessagingBackgroundHandler,
