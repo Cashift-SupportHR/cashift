@@ -41,9 +41,9 @@ android {
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = 24
-        targetSdk = 35
-        versionCode = 123
-        versionName = "1.5.5"
+        targetSdk = 36
+        versionCode = 124
+        versionName = "1.5.6"
         multiDexEnabled = true
         // Enable 16KB page alignment
         ndk {
