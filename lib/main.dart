@@ -19,6 +19,7 @@ import 'package:shiftapp/presentation/shared/check_face_recognation/cubit/check_
 import 'package:shiftapp/presentation/shared/components/adminToggle/cubit/admin_toggle_cubit.dart';
 import 'package:shiftapp/presentation/shared/components/restart_app_widget.dart';
 import 'package:sizer/sizer.dart';
+import 'core/services/attendance_trace.dart';
 import 'core/services/firebase_notification.dart';
 import 'core/services/material_app_config.dart';
 import 'core/services/routes.dart';
@@ -40,8 +41,15 @@ class MyHttpOverrides extends HttpOverrides {
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  await FirebaseBootstrapper.initFirebase(languageCode: '');
-  await FirebaseNotifications.firebaseInitNotifications();
+  // The app must open even if Firebase or notifications fail to start.
+  await _runStartupStep(
+    'firebase',
+    () => FirebaseBootstrapper.initFirebase(languageCode: ''),
+  );
+  await _runStartupStep(
+    'notifications',
+    () => FirebaseNotifications.firebaseInitNotifications(),
+  );
   ChuckerFlutter.showOnRelease = true;
   AppLoggers.setupLogger();
 
@@ -72,12 +80,28 @@ void main() async {
 
   HttpOverrides.global = MyHttpOverrides();
 
+  // Sends the attendance errors left by the last run (e.g. a sudden close).
+  await _runStartupStep('attendance trace', AttendanceTrace.init);
+
   runApp(const RestartWidget(child: MyApp()));
 
   // runApp(device_preview.DevicePreview(
   //   enabled: !kReleaseMode,
   //   builder: (context) => const RestartWidget(child: MyApp()), // Wrap your app
   // ));
+}
+
+/// Runs an optional startup step without letting an error or a hang keep the
+/// user on a blank screen before [runApp].
+Future<void> _runStartupStep(
+  String name,
+  Future<dynamic> Function() step,
+) async {
+  try {
+    await step().timeout(const Duration(seconds: 5));
+  } catch (e, s) {
+    debugPrint('Startup step "$name" failed: $e\n$s');
+  }
 }
 
 final GlobalKey<NavigatorState> navigatorKey = new GlobalKey<NavigatorState>();

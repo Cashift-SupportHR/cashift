@@ -9,6 +9,7 @@ import 'package:shiftapp/presentation/shared/components/buttons/row_buttons.dart
 import 'package:wakelock_plus/wakelock_plus.dart';
 
 import '../../../../../config.dart';
+import '../../../../../core/services/attendance_trace.dart';
 import '../../../../../core/services/permission_detector.dart';
 import '../../../../../data/models/attendance/attendance_config_dto.dart';
 import '../../../../../domain/entities/attendancerecoginatin/attendance_model.dart';
@@ -201,13 +202,18 @@ class RecordAttendanceScreenV2 extends BaseStatelessWidget {
     try {
       showProgress();
       final pickedUintList = pickedFile.readAsBytesSync();
+      AttendanceTrace.step('FaceMatchStart',
+          detail: 'registeredFace: ${registeredFace?.length ?? 0} chars');
       final simi =
           await FaceMatchingUtils.matchFaces(pickedUintList, registeredFace??'');
 
       dismissProgress();
       print('matchingProcess ${simi}');
+      AttendanceTrace.step(simi > 60 ? 'FaceSuccess' : 'FaceNotMatched',
+          detail: 'similarity: $simi');
       return simi;
-    } catch (e) {
+    } catch (e, stack) {
+      AttendanceTrace.error('FaceMatchError', e, stack);
       dismissProgress();
       handleErrorDialog(strings.face_not_matched, publicContext);
       return null;
@@ -224,18 +230,24 @@ class RecordAttendanceScreenV2 extends BaseStatelessWidget {
         if (simi != null && simi! > 60) {
           face = pickedFile;
           onUpdate();
+          AttendanceTrace.step('MovedToNextStep');
         }
       }
-    } catch (e) {
+    } catch (e, stack) {
+      AttendanceTrace.error('FaceError', e, stack);
       handleErrorDialog(strings.undefine_error, context);
     }
   }
 
   Future<File?> navigateToCamera(BuildContext context) async {
     try {
+      AttendanceTrace.step('FaceStart');
       final granted =
           await PermissionDetector.detectCameraAndStoragePermission(context);
-      if (granted == false) return null;
+      if (granted == false) {
+        AttendanceTrace.step('FaceCameraPermissionDenied');
+        return null;
+      }
       File? imageFile;
       WakelockPlus.enable();
 
@@ -247,8 +259,10 @@ class RecordAttendanceScreenV2 extends BaseStatelessWidget {
         imageFile = File(imagePath);
         return imageFile;
       }
+      AttendanceTrace.step('FaceNoImage');
       return null;
-    } catch (e) {
+    } catch (e, stack) {
+      AttendanceTrace.error('FaceCameraError', e, stack);
       return null;
     }
   }
@@ -266,7 +280,8 @@ class RecordAttendanceScreenV2 extends BaseStatelessWidget {
     //   File? file;
     //   return Future.value(QrCode('shift',file,allowFile: registerAttendanceRequest.allowToTrack()),);
     // }
-    return await Navigator.pushNamed(context, Routes.qrScanner,arguments: QrCode('',null,allowFile: registerAttendanceRequest.allowToTrack()),) as QrCode;
+    // null when the user goes back without scanning.
+    return await Navigator.pushNamed(context, Routes.qrScanner,arguments: QrCode('',null,allowFile: registerAttendanceRequest.allowToTrack()),);
 
   }
 
@@ -280,12 +295,23 @@ class RecordAttendanceScreenV2 extends BaseStatelessWidget {
 
   void _detectAttendanceAndQr(BuildContext context,
       {required Function(QrCode qrCode) onReady}) async {
-    final scanResult = await scanQr(context);
+    AttendanceTrace.step('OpenQr');
+    final Object? scanResult;
+    try {
+      scanResult = await scanQr(context);
+    } catch (e, stack) {
+      AttendanceTrace.error('QrCameraError', e, stack);
+      DialogsManager.showMessageDialog(context, strings.error_qr,
+          onClickOk: () {});
+      return;
+    }
     final qrCode = detectQr(scanResult);
 
     if (qrCode != null) {
+      AttendanceTrace.step('QrScanned');
       onReady(qrCode);
     } else {
+      AttendanceTrace.step('QrClosedWithoutCode');
       DialogsManager.showMessageDialog(context, strings.error_qr,
           onClickOk: () {});
     }

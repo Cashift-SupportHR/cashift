@@ -12,6 +12,7 @@ import 'package:shiftapp/presentation/shared/components/base_widget_bloc.dart';
 import 'package:shiftapp/presentation/shared/components/dialogs_manager.dart';
 import 'package:shiftapp/presentation/shared/components/stepper/easy_step.dart';
 
+import '../../../../../core/services/attendance_trace.dart';
 import '../../../../../data/models/attendance/attendance_config_dto.dart';
 import '../../../../../domain/entities/attendancerecoginatin/attendance_model.dart';
 import '../../../../../domain/entities/attendancerecoginatin/register_attendance_offline_request_shift.dart';
@@ -96,6 +97,12 @@ class CashiftAttendancePage
   void loadInitialData(BuildContext context) {
     final args = attendanceModel(context);
     if (args != null) {
+      AttendanceTrace.start(
+        config: args.attendanceConfigDto(),
+        shift: args is RegisterAttendanceRequestShift ? args.shift : null,
+        presentId:
+            args is RegisterAttendanceRequestShift ? args.presentId : null,
+      );
       bloc.fetchRegisteredFace(args.allowedToDetectFace(),false);
     }
     fetchCurrentLocation();
@@ -164,8 +171,10 @@ class CashiftAttendancePage
       //onLocationConfirmed(attendanceParams,);
       final args = getArguments<RegisterAttendanceRequest>(context);
       attendanceParams.position = position;
-      if(args!=null)
-      bloc.performAttendance(attendanceParams, args);
+      if(args!=null) {
+        AttendanceTrace.step('RegisterAttendance');
+        bloc.performAttendance(attendanceParams, args);
+      }
     }
 
   }
@@ -187,7 +196,14 @@ class CashiftAttendancePage
   }
 
   @override
+  void onBackPress() {
+    AttendanceTrace.finish('AttendanceBack');
+    super.onBackPress();
+  }
+
+  @override
   void onSuccessDismissed(){
+    AttendanceTrace.finish('AttendanceDone');
    Navigator.pop(context, true);
   }
 }

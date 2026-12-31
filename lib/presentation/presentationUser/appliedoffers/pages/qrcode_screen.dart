@@ -11,6 +11,7 @@ import 'package:shiftapp/presentation/presentationUser/resources/constants.dart'
 import 'package:shiftapp/presentation/shared/components/app_cupertino_button.dart';
 import 'package:shiftapp/presentation/shared/components/app_widgets.dart';
 import 'package:shiftapp/presentation/shared/components/outlint_button.dart';
+import '../../../../core/services/attendance_trace.dart';
 import '../../../../core/services/permission_detector.dart';
 import '../../../shared/components/dialogs_manager.dart';
 import '../../../shared/components/error_handler_widget.dart';
@@ -219,6 +220,7 @@ class _QRViewExampleState extends State<QRViewExample> {
   var showin = false;
   Barcode? scanData;
   void _onQRViewCreated(QRViewController controller) {
+    AttendanceTrace.step('QrCameraReady');
     setState(() {
       this.controllerQr = controller;
       controller.resumeCamera();
@@ -282,6 +284,8 @@ class _QRViewExampleState extends State<QRViewExample> {
   void _onPermissionSet(BuildContext context, QRViewController ctrl, bool p) {
     log('${DateTime.now().toIso8601String()}_onPermissionSet $p');
     if (!p) {
+      AttendanceTrace.error(
+          'QrCameraPermissionDenied', 'Camera permission denied on QR screen');
       // Navigator.pop(context);
       // DialogsManager.showConfirmationAnimatedDialog(context,
       //     message: context.getStrings().denied_camera_permission,

@@ -7,6 +7,7 @@ import 'package:shiftapp/presentation/presentationUser/resources/colors.dart';
 import 'package:shiftapp/presentation/shared/components/app_widgets.dart';
 import 'package:shiftapp/presentation/shared/components/base_stateful_widget.dart';
 
+import '../../../../core/services/attendance_trace.dart';
 import '../../../../data/models/attendance/attendance_config_dto.dart';
 import '../../../../extensions/extensions.dart';
 import '../../../../generated/assets.dart';
@@ -40,11 +41,17 @@ class _M7ExpampleScreenState extends BaseState<FaceDetectorPage> {
   }
 
   bool isDirectDetectFace = false;
+  bool _initialized = false;
+  bool _closing = false;
 
   @override
   void didChangeDependencies() {
-    _initValues();
     super.didChangeDependencies();
+    // Runs again whenever the route changes (e.g. while it's closing), so the
+    // steps and the direct detection must be set up only once.
+    if (_initialized) return;
+    _initialized = true;
+    _initValues();
   }
 
   @override
@@ -151,7 +158,7 @@ class _M7ExpampleScreenState extends BaseState<FaceDetectorPage> {
         SmileDetectionThreshold(),
       ],
     );
-    bool isDirectDetectFace = attendanceConfigDto.isDirectDetectFace ?? false;
+    isDirectDetectFace = attendanceConfigDto.isDirectDetectFace ?? false;
     if (isDirectDetectFace) {
       Future.delayed(Duration(milliseconds: 500), () {
         _onStartLivelyness();
@@ -160,25 +167,35 @@ class _M7ExpampleScreenState extends BaseState<FaceDetectorPage> {
   }
 
   void _onStartLivelyness() async {
+    if (_closing || !mounted) return;
     setState(() => _capturedImagePath = null);
-    final response = await LivelynessDetection.instance.detectLivelyness(
-      context,
-      config: DetectionConfig(
-        steps: _veificationSteps,
-        startWithInfoScreen: false,
-        maxSecToDetect: 60,
-        allowAfterMaxSec: false,
-        captureButtonColor: Colors.red,
-      ),
-    );
-    if (response?.imgPath == null) {
+    AttendanceTrace.step('FaceCameraOpen');
+    final CapturedImage? response;
+    try {
+      response = await LivelynessDetection.instance.detectLivelyness(
+        context,
+        config: DetectionConfig(
+          steps: _veificationSteps,
+          startWithInfoScreen: false,
+          maxSecToDetect: 60,
+          allowAfterMaxSec: false,
+          captureButtonColor: Colors.red,
+        ),
+      );
+    } catch (e, stack) {
+      AttendanceTrace.error('FaceCameraError', e, stack);
       return;
     }
+    if (!mounted) return;
+    if (response?.imgPath == null) {
+      AttendanceTrace.step('FaceCameraCancelled');
+      return;
+    }
+    AttendanceTrace.step('FaceCaptured');
     _capturedImagePath = response?.imgPath;
     setState(() {});
-    if (isDirectDetectFace) {
-      confirmAction();
-    }
+    // Goes back with the image once (it used to be scheduled on every build).
+    confirmAction();
     print('_capturedImagePath $_capturedImagePath');
   }
 
@@ -202,20 +219,21 @@ class _M7ExpampleScreenState extends BaseState<FaceDetectorPage> {
         AppCupertinoButton(
           text: strings.confirm_button,
           radius: BorderRadius.circular(6),
-          onPressed: confirmAction(),
+          onPressed: _capturedImagePath != null ? confirmAction : null,
         ),
       ],
     );
   }
 
-  confirmAction() {
+  /// Closes the page with the captured image, once.
+  void confirmAction() {
     print('confirmAction');
-    if (_capturedImagePath != null) {
-      Future.delayed(Duration(milliseconds: 500), () {
-        Navigator.pop(context, _capturedImagePath);
-      });
-    } else {
-      return null;
-    }
+    if (_capturedImagePath == null || _closing) return;
+    _closing = true;
+    Future.delayed(Duration(milliseconds: 500), () {
+      if (!mounted) return;
+      AttendanceTrace.step('FacePageClosed');
+      Navigator.pop(context, _capturedImagePath);
+    });
   }
 }
